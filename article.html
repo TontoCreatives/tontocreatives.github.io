@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Article | Tonto Creatives</title>
+
+    <meta
+        name="description"
+        content="Articles, insights and practical ideas from Tonto Creatives."
+    >
+
+    <meta name="theme-color" content="#09090b">
+
+    <!-- =========================================================
+         SEO / SOCIAL
+         ========================================================= -->
+
+    <meta property="og:type" content="article">
+
+    <meta
+        property="og:title"
+        content="Article | Tonto Creatives"
+    >
+
+    <meta
+        property="og:description"
+        content="Articles, insights and practical ideas from Tonto Creatives."
+    >
+
+    <meta property="og:image" content="">
+
+    <meta property="og:url" content="">
+
+    <meta
+        name="twitter:card"
+        content="summary_large_image"
+    >
+
+    <meta
+        name="twitter:title"
+        content="Article | Tonto Creatives"
+    >
+
+    <meta
+        name="twitter:description"
+        content="Articles, insights and practical ideas from Tonto Creatives."
+    >
+
+    <meta name="twitter:image" content="">
+
+    <link rel="canonical" href="">
+
+    <link rel="stylesheet" href="style.css">
+
+
+    <style>
+
+        /* =========================================================
+           ARTICLE PAGE
+           ========================================================= */
+
+        .article-wrapper {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 4rem 1.25rem 6rem;
+        }
+
+
+        /* =========================================================
+           BACK TO ARTICLES
+           ========================================================= */
+
+        .article-back {
+            margin-bottom: 2.5rem;
+        }
+
+        .article-back a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+
+            color: #a1a1aa;
+
+            font-size: 0.8rem;
+            font-weight: 600;
+
+            text-decoration: none;
+
+            transition:
+                color 180ms ease,
+                transform 180ms ease;
+        }
+
+        .article-back a:hover {
+            color: #facc15;
+            transform: translateX(-2px);
+        }
+
+        .article-back-arrow {
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+
+        /* =========================================================
+           ARTICLE HEADER
+           ========================================================= */
+
+        .article-header {
+            margin-bottom: 2.75rem;
+        }
+
+        .article-category {
+            display: inline-flex;
+            align-items: center;
+
+            margin-bottom: 1rem;
+            padding: 0.3rem 0.65rem;
+
+            border: 1px solid rgba(250, 204, 21, 0.18);
+            border-radius: 999px;
+
+            background: rgba(250, 204, 21, 0.05);
+
+            color: #d4b72c;
+
+            font-size: 0.68rem;
+            font-weight: 700;
+
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .article-header h1 {
+            max-width: 800px;
+
+            margin: 0;
+
+            color: #f4f4f5;
+
+            font-size: clamp(2.2rem, 6vw, 4rem);
+            line-height: 1.05;
+
+            letter-spacing: -0.04em;
+        }
+
+        .article-subtitle {
+            max-width: 720px;
+
+            margin: 1.3rem 0 0;
+
+            color: #a1a1aa;
+
+            font-size: 1.08rem;
+            line-height: 1.75;
+        }
+
+        .article-meta {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 0.65rem 1.25rem;
+
+            margin-top: 1.5rem;
+
+            color: #71717a;
+
+            font-size: 0.8rem;
+        }
+
+        .article-meta span {
+            display: inline-flex;
+            align-items: center;
+
+            gap: 0.35rem;
+        }
+
+        .article-meta strong {
+            color: #a1a1aa;
+        }
+
+
+        /* =========================================================
+           FEATURED IMAGE
+           ========================================================= */
+
+        .article-banner {
+            margin: 0 0 3.5rem;
+        }
+
+        .article-banner-img {
+            display: block;
+
+            width: 100%;
+            max-height: 600px;
+
+            object-fit: cover;
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.35rem;
+
+            background: #121214;
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.22);
+        }
+
+
+        /* =========================================================
+           ARTICLE BODY
+           ========================================================= */
+
+        .article-body {
+            color: #d4d4d8;
+
+            font-size: 1.02rem;
+            line-height: 1.9;
+        }
+
+        .article-body p {
+            margin: 0 0 1.5rem;
+        }
+
+        .article-body h2 {
+            margin: 3rem 0 1rem;
+
+            color: #f4f4f5;
+
+            font-size: 1.75rem;
+            line-height: 1.2;
+
+            letter-spacing: -0.025em;
+        }
+
+        .article-body h3 {
+            margin: 2.25rem 0 0.8rem;
+
+            color: #f4f4f5;
+
+            font-size: 1.3rem;
+            line-height: 1.3;
+        }
+
+        .article-body strong {
+            color: #f4f4f5;
+            font-weight: 700;
+        }
+
+        .article-body em {
+            color: #e4e4e7;
+        }
+
+        .article-body a {
+            color: #d4b72c;
+
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .article-body a:hover {
+            color: #facc15;
+        }
+
+        .article-body ul,
+        .article-body ol {
+            margin: 0 0 1.5rem;
+            padding-left: 1.5rem;
+        }
+
+        .article-body li {
+            margin-bottom: 0.5rem;
+        }
+
+        .article-body blockquote {
+            margin: 2rem 0;
+            padding: 1.25rem 1.5rem;
+
+            border-left: 3px solid #d4b72c;
+            border-radius: 0 0.75rem 0.75rem 0;
+
+            background: #121214;
+
+            color: #d4d4d8;
+        }
+
+
+        /* =========================================================
+           INSIGHT CALLOUT
+           ========================================================= */
+
+        .insight-callout {
+            margin: 2rem 0;
+            padding: 1.25rem 1.5rem;
+
+            border: 1px solid rgba(250, 204, 21, 0.14);
+            border-radius: 1rem;
+
+            background: rgba(250, 204, 21, 0.04);
+        }
+
+        .insight-callout strong {
+            display: block;
+
+            margin-bottom: 0.4rem;
+
+            color: #d4b72c;
+        }
+
+
+        /* =========================================================
+           PROJECT SHOWCASE
+           ========================================================= */
+
+        .project-showcase {
+            margin: 2.5rem 0;
+
+            overflow: hidden;
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1rem;
+
+            background: #121214;
+        }
+
+        .project-showcase img {
+            display: block;
+
+            width: 100%;
+            height: auto;
+        }
+
+        .project-showcase-content {
+            padding: 1.25rem;
+        }
+
+        .project-showcase-content h3 {
+            margin: 0 0 0.5rem;
+        }
+
+        .project-showcase-content p {
+            margin: 0 0 1rem;
+
+            color: #a1a1aa;
+
+            line-height: 1.7;
+        }
+
+        .project-showcase-content a {
+            color: #d4b72c;
+
+            font-size: 0.8rem;
+            font-weight: 700;
+
+            text-decoration: none;
+        }
+
+        .project-showcase-content a:hover {
+            color: #facc15;
+        }
+
+
+        /* =========================================================
+           TAGS
+           ========================================================= */
+
+        .article-tags {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 0.5rem;
+
+            margin-top: 3rem;
+        }
+
+        .article-tag {
+            display: inline-flex;
+            align-items: center;
+
+            padding: 0.4rem 0.7rem;
+
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 999px;
+
+            background: #121214;
+
+            color: #a1a1aa;
+
+            font-size: 0.75rem;
+        }
+
+
+        /* =========================================================
+           RELATED CONTENT
+           ========================================================= */
+
+        .article-related {
+            margin-top: 3.5rem;
+            padding-top: 3rem;
+
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .article-related-section {
+            margin-top: 2.5rem;
+        }
+
+        .article-related-section:first-child {
+            margin-top: 0;
+        }
+
+        .article-related-heading {
+            margin-bottom: 1.25rem;
+        }
+
+        .article-related-label {
+            display: block;
+
+            margin-bottom: 0.45rem;
+
+            color: #d4b72c;
+
+            font-size: 0.68rem;
+            font-weight: 700;
+
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .article-related-heading h2 {
+            margin: 0;
+
+            color: #f4f4f5;
+
+            font-size: 1.45rem;
+            line-height: 1.2;
+
+            letter-spacing: -0.025em;
+        }
+
+        .article-related-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 1rem;
+        }
+
+        .article-related-card {
+            display: flex;
+            flex-direction: column;
+
+            min-width: 0;
+
+            overflow: hidden;
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1rem;
+
+            background: #121214;
+
+            transition:
+                transform 180ms ease,
+                border-color 180ms ease,
+                background 180ms ease;
+        }
+
+        .article-related-card:hover {
+            transform: translateY(-2px);
+
+            border-color:
+                rgba(250, 204, 21, 0.2);
+
+            background: #151517;
+        }
+
+        .article-related-card-image {
+            display: block;
+
+            width: 100%;
+            height: 170px;
+
+            object-fit: cover;
+
+            background: #0f0f11;
+        }
+
+        .article-related-card-no-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 100%;
+            height: 120px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(250, 204, 21, 0.05),
+                    rgba(255, 255, 255, 0.02)
+                );
+
+            color: #71717a;
+
+            font-size: 0.75rem;
+
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .article-related-card-content {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+
+            padding: 1rem;
+        }
+
+        .article-related-card-type {
+            margin-bottom: 0.4rem;
+
+            color: #d4b72c;
+
+            font-size: 0.66rem;
+            font-weight: 700;
+
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .article-related-card h3 {
+            margin: 0;
+
+            color: #f4f4f5;
+
+            font-size: 1rem;
+            line-height: 1.35;
+        }
+
+        .article-related-card-description {
+            margin: 0.6rem 0 1rem;
+
+            color: #a1a1aa;
+
+            font-size: 0.82rem;
+            line-height: 1.6;
+        }
+
+        .article-related-card-link {
+            display: inline-flex;
+            align-items: center;
+
+            gap: 0.3rem;
+
+            margin-top: auto;
+
+            color: #d4b72c;
+
+            font-size: 0.78rem;
+            font-weight: 700;
+
+            text-decoration: none;
+        }
+
+        .article-related-card-link:hover {
+            color: #facc15;
+        }
+
+
+        /* =========================================================
+           ARTICLE CTA
+           ========================================================= */
+
+        .article-footer {
+            margin-top: 4rem;
+            padding: 2rem;
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.25rem;
+
+            background: #121214;
+        }
+
+        .article-footer h2 {
+            margin: 0 0 0.65rem;
+
+            color: #f4f4f5;
+
+            font-size: 1.4rem;
+        }
+
+        .article-footer p {
+            margin: 0 0 1.25rem;
+
+            color: #a1a1aa;
+
+            line-height: 1.7;
+        }
+
+        .article-footer a {
+            display: inline-flex;
+            align-items: center;
+
+            gap: 0.35rem;
+
+            padding: 0.7rem 1rem;
+
+            border-radius: 0.7rem;
+
+            background: #facc15;
+
+            color: #09090b;
+
+            font-size: 0.82rem;
+            font-weight: 700;
+
+            text-decoration: none;
+
+            transition:
+                background 180ms ease,
+                transform 180ms ease;
+        }
+
+        .article-footer a:hover {
+            background: #fde047;
+            transform: translateY(-1px);
+        }
+
+
+        /* =========================================================
+           BOTTOM BACK LINK
+           ========================================================= */
+
+        .article-bottom-navigation {
+            display: flex;
+            justify-content: center;
+
+            margin-top: 3rem;
+            padding-top: 2rem;
+
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .article-bottom-navigation a {
+            display: inline-flex;
+            align-items: center;
+
+            gap: 0.45rem;
+
+            color: #a1a1aa;
+
+            font-size: 0.8rem;
+            font-weight: 600;
+
+            text-decoration: none;
+
+            transition:
+                color 180ms ease,
+                transform 180ms ease;
+        }
+
+        .article-bottom-navigation a:hover {
+            color: #facc15;
+            transform: translateX(-2px);
+        }
+
+
+        /* =========================================================
+           AUTHOR
+           ========================================================= */
+
+        .author-box {
+            display: flex;
+            align-items: flex-start;
+
+            gap: 1rem;
+
+            margin-top: 2rem;
+            padding: 1.5rem 0 0;
+
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .author-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            flex: 0 0 48px;
+
+            width: 48px;
+            height: 48px;
+
+            border-radius: 50%;
+
+            background: #facc15;
+            color: #09090b;
+
+            font-weight: 800;
+        }
+
+        .author-label {
+            margin-bottom: 0.25rem;
+
+            color: #71717a;
+
+            font-size: 0.7rem;
+            font-weight: 700;
+
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .author-name {
+            color: #f4f4f5;
+            font-weight: 700;
+        }
+
+        .author-bio {
+            margin-top: 0.3rem;
+
+            color: #a1a1aa;
+
+            font-size: 0.82rem;
+            line-height: 1.6;
+        }
+
+        .author-links {
+            display: flex;
+            flex-wrap: wrap;
+
+            gap: 0.75rem;
+
+            margin-top: 0.7rem;
+        }
+
+        .author-links a {
+            color: #d4b72c;
+
+            font-size: 0.75rem;
+
+            text-decoration: none;
+        }
+
+        .author-links a:hover {
+            color: #facc15;
+        }
+
+
+        /* =========================================================
+           LOADING / ERROR
+           ========================================================= */
+
+        .article-state {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            min-height: 60vh;
+
+            padding: 4rem 1.25rem;
+
+            color: #a1a1aa;
+
+            text-align: center;
+        }
+
+        .article-state-inner {
+            max-width: 520px;
+        }
+
+        .article-state h2 {
+            margin: 0 0 0.75rem;
+
+            color: #f4f4f5;
+
+            font-size: 1.5rem;
+        }
+
+        .article-state p {
+            margin: 0;
+
+            line-height: 1.7;
+        }
+
+
+        /* =========================================================
+           MOBILE
+           ========================================================= */
+
+        @media (max-width: 600px) {
+
+            .article-wrapper {
+                padding:
+                    2.75rem
+                    1rem
+                    4rem;
+            }
+
+            .article-back {
+                margin-bottom: 2rem;
+            }
+
+            .article-header {
+                margin-bottom: 2rem;
+            }
+
+            .article-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .article-subtitle {
+                font-size: 0.98rem;
+            }
+
+            .article-meta {
+                gap: 0.5rem 0.9rem;
+            }
+
+            .article-banner {
+                margin-bottom: 2.5rem;
+            }
+
+            .article-banner-img {
+                max-height: 420px;
+
+                border-radius: 0.9rem;
+            }
+
+            .article-body {
+                font-size: 0.98rem;
+            }
+
+            .article-body h2 {
+                font-size: 1.45rem;
+            }
+
+            .article-body h3 {
+                font-size: 1.15rem;
+            }
+
+            .article-related {
+                margin-top: 2.75rem;
+                padding-top: 2.25rem;
+            }
+
+            .article-related-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .article-related-card-image {
+                height: 190px;
+            }
+
+            .article-footer {
+                padding: 1.4rem;
+            }
+
+            .article-bottom-navigation {
+                margin-top: 2.5rem;
+            }
+
+            .author-box {
+                gap: 0.8rem;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         HEADER
+         ========================================================= -->
+
+    <header id="site-header">
+        <!-- Existing global header can remain here -->
+    </header>
+
+
+    <!-- =========================================================
+         LOADING
+         ========================================================= -->
+
+    <section
+        id="article-loading"
+        class="article-state"
+        aria-live="polite"
+    >
+
+        <div class="article-state-inner">
+
+            <p>
+                Loading article...
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         ERROR
+         ========================================================= -->
+
+    <section
+        id="article-error"
+        class="article-state"
+        style="display:none;"
+        aria-live="assertive"
+    >
+
+        <div class="article-state-inner">
+
+            <h2>
+                Article unavailable
+            </h2>
+
+            <p id="article-error-message">
+                We couldn't load this article.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================================
+         ARTICLE
+         ========================================================= -->
+
+    <main
+        id="article-page"
+        style="display:none;"
+    >
+
+        <article class="article-wrapper">
+
+
+            <!-- =================================================
+                 BACK TO ARTICLES
+                 ================================================= -->
+
+            <nav
+                class="article-back"
+                aria-label="Article navigation"
+            >
+
+                <a href="index.html#articles">
+
+                    <span
+                        class="article-back-arrow"
+                        aria-hidden="true"
+                    >
+                        ←
+                    </span>
+
+                    <span>
+                        Back to Articles
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- =================================================
+                 ARTICLE HEADER
+                 ================================================= -->
+
+            <header class="article-header">
+
+
+                <div
+                    id="article-category"
+                    class="article-category"
+                    style="display:none;"
+                ></div>
+
+
+                <h1 id="article-title"></h1>
+
+
+                <p
+                    id="article-excerpt"
+                    class="article-subtitle"
+                    style="display:none;"
+                ></p>
+
+
+                <div class="article-meta">
+
+
+                    <span id="article-author-wrapper">
+
+                        By
+
+                        <strong id="article-author"></strong>
+
+                    </span>
+
+
+                    <span
+                        id="article-date-wrapper"
+                        style="display:none;"
+                    >
+
+                        <span id="article-date"></span>
+
+                    </span>
+
+
+                    <span
+                        id="article-reading-wrapper"
+                        style="display:none;"
+                    >
+
+                        <span id="article-reading-time"></span>
+
+                    </span>
+
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 FEATURED IMAGE
+                 ================================================= -->
+
+            <figure
+                id="article-banner"
+                class="article-banner"
+                style="display:none;"
+            >
+
+                <img
+                    id="article-image"
+                    class="article-banner-img"
+                    src=""
+                    alt=""
+                >
+
+            </figure>
+
+
+            <!-- =================================================
+                 ARTICLE BODY
+                 ================================================= -->
+
+            <div
+                id="article-body"
+                class="article-body"
+            ></div>
+
+
+            <!-- =================================================
+                 TAGS
+                 ================================================= -->
+
+            <div
+                id="article-tags"
+                class="article-tags"
+                style="display:none;"
+            ></div>
+
+
+            <!-- =================================================
+                 RELATED CONTENT
+                 ================================================= -->
+
+            <section
+                id="article-related"
+                class="article-related"
+                style="display:none;"
+            >
+
+
+                <!-- RELATED PROJECTS -->
+
+                <div
+                    id="related-projects-section"
+                    class="article-related-section"
+                    style="display:none;"
+                >
+
+                    <div class="article-related-heading">
+
+                        <span class="article-related-label">
+                            Related Work
+                        </span>
+
+                        <h2>
+                            Projects connected to this article
+                        </h2>
+
+                    </div>
+
+
+                    <div
+                        id="related-projects-grid"
+                        class="article-related-grid"
+                    ></div>
+
+                </div>
+
+
+                <!-- RELATED TEACHING -->
+
+                <div
+                    id="related-teaching-section"
+                    class="article-related-section"
+                    style="display:none;"
+                >
+
+                    <div class="article-related-heading">
+
+                        <span class="article-related-label">
+                            Keep Learning
+                        </span>
+
+                        <h2>
+                            Explore related teaching
+                        </h2>
+
+                    </div>
+
+
+                    <div
+                        id="related-teaching-grid"
+                        class="article-related-grid"
+                    ></div>
+
+                </div>
+
+
+                <!-- RELATED RESOURCES -->
+
+                <div
+                    id="related-resources-section"
+                    class="article-related-section"
+                    style="display:none;"
+                >
+
+                    <div class="article-related-heading">
+
+                        <span class="article-related-label">
+                            Practical Resources
+                        </span>
+
+                        <h2>
+                            Go deeper with these resources
+                        </h2>
+
+                    </div>
+
+
+                    <div
+                        id="related-resources-grid"
+                        class="article-related-grid"
+                    ></div>
+
+                </div>
+
+
+            </section>
+
+
+            <!-- =================================================
+                 CTA
+                 ================================================= -->
+
+            <section class="article-footer">
+
+                <h2>
+                    Have a project in mind?
+                </h2>
+
+                <p>
+                    If you are working on a brand, campaign, website,
+                    digital project or visual communication idea,
+                    let's talk about it.
+                </p>
+
+                <a href="index.html#contact">
+                    Start a conversation →
+                </a>
+
+            </section>
+
+
+            <!-- =================================================
+                 AUTHOR
+                 ================================================= -->
+
+            <section class="author-box">
+
+
+                <div
+                    id="author-avatar"
+                    class="author-avatar"
+                >
+                    T
+                </div>
+
+
+                <div>
+
+
+                    <div class="author-label">
+                        Written by
+                    </div>
+
+
+                    <div
+                        id="author-name"
+                        class="author-name"
+                    >
+                        Tony
+                    </div>
+
+
+                    <div class="author-bio">
+                        Graphic Designer, IT Technician and Educator
+                        sharing practical ideas across design,
+                        technology and digital work.
+                    </div>
+
+
+                    <div class="author-links">
+
+                        <a href="index.html">
+                            Tonto Creatives
+                        </a>
+
+                        <a href="index.html#contact">
+                            Contact
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+            <!-- =================================================
+                 BOTTOM NAVIGATION
+                 ================================================= -->
+
+            <nav
+                class="article-bottom-navigation"
+                aria-label="Article navigation"
+            >
+
+                <a href="index.html#articles">
+
+                    <span
+                        aria-hidden="true"
+                    >
+                        ←
+                    </span>
+
+                    Back to Articles
+
+                </a>
+
+            </nav>
+
+
+        </article>
+
+    </main>
+
+
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+
+    <script>
+
+        /* =========================================================
+           SANITY CONFIG
+           ========================================================= */
+
+        const SANITY_PROJECT_ID =
+            "6mgp6u1k";
+
+        const SANITY_DATASET =
+            "production";
+
+        const SANITY_API_VERSION =
+            "v2025-05-01";
+
+        const SANITY_API_URL =
+            `https://${SANITY_PROJECT_ID}.api.sanity.io/${SANITY_API_VERSION}/data/query/${SANITY_DATASET}`;
+
+
+        /* =========================================================
+           DOM ELEMENTS
+           ========================================================= */
+
+        const loadingState =
+            document.getElementById(
+                "article-loading"
+            );
+
+        const errorState =
+            document.getElementById(
+                "article-error"
+            );
+
+        const errorMessage =
+            document.getElementById(
+                "article-error-message"
+            );
+
+        const articlePage =
+            document.getElementById(
+                "article-page"
+            );
+
+        const articleTitle =
+            document.getElementById(
+                "article-title"
+            );
+
+        const articleExcerpt =
+            document.getElementById(
+                "article-excerpt"
+            );
+
+        const articleCategory =
+            document.getElementById(
+                "article-category"
+            );
+
+        const articleAuthor =
+            document.getElementById(
+                "article-author"
+            );
+
+        const articleDate =
+            document.getElementById(
+                "article-date"
+            );
+
+        const articleReadingTime =
+            document.getElementById(
+                "article-reading-time"
+            );
+
+        const articleDateWrapper =
+            document.getElementById(
+                "article-date-wrapper"
+            );
+
+        const articleReadingWrapper =
+            document.getElementById(
+                "article-reading-wrapper"
+            );
+
+        const articleBanner =
+            document.getElementById(
+                "article-banner"
+            );
+
+        const articleImage =
+            document.getElementById(
+                "article-image"
+            );
+
+        const articleBody =
+            document.getElementById(
+                "article-body"
+            );
+
+        const articleTags =
+            document.getElementById(
+                "article-tags"
+            );
+
+        const authorName =
+            document.getElementById(
+                "author-name"
+            );
+
+        const authorAvatar =
+            document.getElementById(
+                "author-avatar"
+            );
+
+
+        /* =========================================================
+           RELATED CONTENT DOM
+           ========================================================= */
+
+        const articleRelated =
+            document.getElementById(
+                "article-related"
+            );
+
+        const relatedProjectsSection =
+            document.getElementById(
+                "related-projects-section"
+            );
+
+        const relatedProjectsGrid =
+            document.getElementById(
+                "related-projects-grid"
+            );
+
+        const relatedTeachingSection =
+            document.getElementById(
+                "related-teaching-section"
+            );
+
+        const relatedTeachingGrid =
+            document.getElementById(
+                "related-teaching-grid"
+            );
+
+        const relatedResourcesSection =
+            document.getElementById(
+                "related-resources-section"
+            );
+
+        const relatedResourcesGrid =
+            document.getElementById(
+                "related-resources-grid"
+            );
+
+
+        /* =========================================================
+           URL
+           ========================================================= */
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+        const requestedSlug =
+            params.get("slug");
+
+
+        /* =========================================================
+           HELPERS
+           ========================================================= */
+
+        function escapeHTML(value) {
+
+            if (
+                value === null ||
+                value === undefined
+            ) {
+                return "";
+            }
+
+            return String(value)
+                .replace(
+                    /&/g,
+                    "&amp;"
+                )
+                .replace(
+                    /</g,
+                    "&lt;"
+                )
+                .replace(
+                    />/g,
+                    "&gt;"
+                )
+                .replace(
+                    /"/g,
+                    "&quot;"
+                )
+                .replace(
+                    /'/g,
+                    "&#039;"
+                );
+        }
+
+
+        function formatDate(dateString) {
+
+            if (!dateString) {
+                return "";
+            }
+
+            const date =
+                new Date(dateString);
+
+            if (
+                Number.isNaN(
+                    date.getTime()
+                )
+            ) {
+                return "";
+            }
+
+            return new Intl.DateTimeFormat(
+                "en-GB",
+                {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                }
+            ).format(date);
+        }
+
+
+        function formatLabel(value) {
+
+            if (!value) {
+                return "";
+            }
+
+            return String(value)
+                .replace(
+                    /[-_]/g,
+                    " "
+                )
+                .replace(
+                    /\b\w/g,
+                    letter =>
+                        letter.toUpperCase()
+                );
+        }
+
+
+        function sanityImageUrl(
+            assetUrl,
+            width = 1400
+        ) {
+
+            if (!assetUrl) {
+                return "";
+            }
+
+            return `${assetUrl}?w=${width}&auto=format&fit=max&q=85`;
+        }
+
+
+        function showError(message) {
+
+            loadingState.style.display =
+                "none";
+
+            articlePage.style.display =
+                "none";
+
+            errorState.style.display =
+                "flex";
+
+            errorMessage.textContent =
+                message ||
+                "We couldn't load this article.";
+        }
+
+
+        function updateMetaTag(
+            selector,
+            content
+        ) {
+
+            const element =
+                document.querySelector(
+                    selector
+                );
+
+            if (
+                element &&
+                content
+            ) {
+
+                element.setAttribute(
+                    "content",
+                    content
+                );
+            }
+        }
+
+
+        /* =========================================================
+           PORTABLE TEXT
+           ========================================================= */
+
+        function renderPortableText(blocks) {
+
+            if (!Array.isArray(blocks)) {
+                return "";
+            }
+
+            return blocks
+                .map(block => {
+
+                    if (!block) {
+                        return "";
+                    }
+
+
+                    /* ---------------------------------------------
+                       NORMAL TEXT BLOCK
+                       --------------------------------------------- */
+
+                    if (
+                        block._type ===
+                        "block"
+                    ) {
+
+                        const style =
+                            block.style ||
+                            "normal";
+
+                        const children =
+                            Array.isArray(
+                                block.children
+                            )
+                                ? block.children
+                                : [];
+
+                        const text =
+                            children
+                                .map(child => {
+
+                                    let value =
+                                        escapeHTML(
+                                            child.text ||
+                                            ""
+                                        );
+
+                                    const marks =
+                                        child.marks ||
+                                        [];
+
+                                    marks.forEach(
+                                        mark => {
+
+                                            if (
+                                                mark ===
+                                                "strong"
+                                            ) {
+
+                                                value =
+                                                    `<strong>${value}</strong>`;
+                                            }
+
+                                            if (
+                                                mark ===
+                                                "em"
+                                            ) {
+
+                                                value =
+                                                    `<em>${value}</em>`;
+                                            }
+
+                                        }
+                                    );
+
+                                    return value;
+
+                                })
+                                .join("");
+
+
+                        if (!text.trim()) {
+                            return "";
+                        }
+
+
+                        if (
+                            style ===
+                            "h2"
+                        ) {
+
+                            return `
+                                <h2>
+                                    ${text}
+                                </h2>
+                            `;
+                        }
+
+
+                        if (
+                            style ===
+                            "h3"
+                        ) {
+
+                            return `
+                                <h3>
+                                    ${text}
+                                </h3>
+                            `;
+                        }
+
+
+                        if (
+                            style ===
+                            "blockquote"
+                        ) {
+
+                            return `
+                                <blockquote>
+                                    ${text}
+                                </blockquote>
+                            `;
+                        }
+
+
+                        return `
+                            <p>
+                                ${text}
+                            </p>
+                        `;
+                    }
+
+
+                    /* ---------------------------------------------
+                       IMAGE BLOCK
+                       --------------------------------------------- */
+
+                    if (
+                        block._type ===
+                            "imageBlock" &&
+                        block.image?.asset?.url
+                    ) {
+
+                        const imageUrl =
+                            sanityImageUrl(
+                                block.image.asset.url,
+                                1200
+                            );
+
+                        const alt =
+                            escapeHTML(
+                                block.alt ||
+                                block.caption ||
+                                ""
+                            );
+
+                        return `
+                            <figure
+                                class="project-showcase"
+                            >
+
+                                <img
+                                    src="${imageUrl}"
+                                    alt="${alt}"
+                                    loading="lazy"
+                                    decoding="async"
+                                >
+
+                                ${
+                                    block.caption
+                                        ? `
+                                            <div
+                                                class="project-showcase-content"
+                                            >
+                                                <p>
+                                                    ${escapeHTML(
+                                                        block.caption
+                                                    )}
+                                                </p>
+                                            </div>
+                                        `
+                                        : ""
+                                }
+
+                            </figure>
+                        `;
+                    }
+
+
+                    /* ---------------------------------------------
+                       QUOTE
+                       --------------------------------------------- */
+
+                    if (
+                        block._type ===
+                        "quote"
+                    ) {
+
+                        const quote =
+                            block.text ||
+                            block.quote ||
+                            "";
+
+                        if (!quote) {
+                            return "";
+                        }
+
+                        return `
+                            <blockquote>
+                                ${escapeHTML(
+                                    quote
+                                )}
+                            </blockquote>
+                        `;
+                    }
+
+
+                    /* ---------------------------------------------
+                       CALLOUT
+                       --------------------------------------------- */
+
+                    if (
+                        block._type ===
+                        "callout"
+                    ) {
+
+                        const title =
+                            block.title ||
+                            "Insight";
+
+                        const text =
+                            block.text ||
+                            block.content ||
+                            "";
+
+                        return `
+                            <div
+                                class="insight-callout"
+                            >
+
+                                <strong>
+                                    ${escapeHTML(
+                                        title
+                                    )}
+                                </strong>
+
+                                <div>
+                                    ${escapeHTML(
+                                        text
+                                    )}
+                                </div>
+
+                            </div>
+                        `;
+                    }
+
+
+                    /* ---------------------------------------------
+                       PROJECT SHOWCASE
+                       --------------------------------------------- */
+
+                    if (
+                        block._type ===
+                        "projectShowcase"
+                    ) {
+
+                        const title =
+                            block.title ||
+                            "Featured Project";
+
+                        const description =
+                            block.description ||
+                            "";
+
+                        const image =
+                            block.image?.asset?.url ||
+                            "";
+
+                        const projectUrl =
+                            block.projectUrl ||
+                            "";
+
+
+                        const imageMarkup =
+                            image
+                                ? `
+                                    <img
+                                        src="${sanityImageUrl(
+                                            image,
+                                            1200
+                                        )}"
+                                        alt="${escapeHTML(
+                                            title
+                                        )}"
+                                        loading="lazy"
+                                        decoding="async"
+                                    >
+                                `
+                                : "";
+
+
+                        const linkMarkup =
+                            projectUrl
+                                ? `
+                                    <a
+                                        href="${escapeHTML(
+                                            projectUrl
+                                        )}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        View Project →
+                                    </a>
+                                `
+                                : "";
+
+
+                        return `
+                            <div
+                                class="project-showcase"
+                            >
+
+                                ${imageMarkup}
+
+                                <div
+                                    class="project-showcase-content"
+                                >
+
+                                    <h3>
+                                        ${escapeHTML(
+                                            title
+                                        )}
+                                    </h3>
+
+                                    ${
+                                        description
+                                            ? `
+                                                <p>
+                                                    ${escapeHTML(
+                                                        description
+                                                    )}
+                                                </p>
+                                            `
+                                            : ""
+                                    }
+
+                                    ${linkMarkup}
+
+                                </div>
+
+                            </div>
+                        `;
+                    }
+
+
+                    return "";
+
+                })
+                .join("");
+        }
+
+
+        /* =========================================================
+           RELATED PROJECTS
+           ========================================================= */
+
+        function renderRelatedProjects(
+            projects
+        ) {
+
+            if (
+                !Array.isArray(projects) ||
+                projects.length === 0
+            ) {
+                return;
+            }
+
+            relatedProjectsGrid.innerHTML =
+                projects
+                    .map(project => {
+
+                        const title =
+                            escapeHTML(
+                                project.title
+                            );
+
+                        const description =
+                            escapeHTML(
+                                project.shortDescription ||
+                                ""
+                            );
+
+                        const slug =
+                            project.slug
+                                ? encodeURIComponent(
+                                    project.slug
+                                )
+                                : "";
+
+                        const image =
+                            project.image
+                                ? sanityImageUrl(
+                                    project.image,
+                                    800
+                                )
+                                : "";
+
+                        const imageMarkup =
+                            image
+                                ? `
+                                    <img
+                                        class="article-related-card-image"
+                                        src="${image}"
+                                        alt="${title}"
+                                        loading="lazy"
+                                        decoding="async"
+                                    >
+                                `
+                                : `
+                                    <div
+                                        class="article-related-card-no-image"
+                                    >
+                                        Project
+                                    </div>
+                                `;
+
+
+                        return `
+                            <article
+                                class="article-related-card"
+                            >
+
+                                ${imageMarkup}
+
+                                <div
+                                    class="article-related-card-content"
+                                >
+
+                                    <div
+                                        class="article-related-card-type"
+                                    >
+                                        ${escapeHTML(
+                                            formatLabel(
+                                                project.projectType
+                                            ) ||
+                                            "Project"
+                                        )}
+                                    </div>
+
+                                    <h3>
+                                        ${title}
+                                    </h3>
+
+                                    ${
+                                        description
+                                            ? `
+                                                <p
+                                                    class="article-related-card-description"
+                                                >
+                                                    ${description}
+                                                </p>
+                                            `
+                                            : ""
+                                    }
+
+                                    ${
+                                        slug
+                                            ? `
+                                                <a
+                                                    class="article-related-card-link"
+                                                    href="project.html?slug=${slug}"
+                                                >
+                                                    View Project →
+                                                </a>
+                                            `
+                                            : ""
+                                    }
+
+                                </div>
+
+                            </article>
+                        `;
+
+                    })
+                    .join("");
+
+            relatedProjectsSection.style.display =
+                "block";
+        }
+
+
+        /* =========================================================
+           RELATED TEACHING
+           ========================================================= */
+
+        function renderRelatedTeachingAreas(
+            areas
+        ) {
+
+            if (
+                !Array.isArray(areas) ||
+                areas.length === 0
+            ) {
+                return;
+            }
+
+            relatedTeachingGrid.innerHTML =
+                areas
+                    .map(area => {
+
+                        const title =
+                            escapeHTML(
+                                area.title
+                            );
+
+                        const description =
+                            escapeHTML(
+                                area.shortDescription ||
+                                ""
+                            );
+
+                        const slug =
+                            area.slug
+                                ? encodeURIComponent(
+                                    area.slug
+                                )
+                                : "";
+
+                        const image =
+                            area.image
+                                ? sanityImageUrl(
+                                    area.image,
+                                    800
+                                )
+                                : "";
+
+                        const imageMarkup =
+                            image
+                                ? `
+                                    <img
+                                        class="article-related-card-image"
+                                        src="${image}"
+                                        alt="${title}"
+                                        loading="lazy"
+                                        decoding="async"
+                                    >
+                                `
+                                : `
+                                    <div
+                                        class="article-related-card-no-image"
+                                    >
+                                        Learning
+                                    </div>
+                                `;
+
+
+                        return `
+                            <article
+                                class="article-related-card"
+                            >
+
+                                ${imageMarkup}
+
+                                <div
+                                    class="article-related-card-content"
+                                >
+
+                                    <div
+                                        class="article-related-card-type"
+                                    >
+                                        ${escapeHTML(
+                                            formatLabel(
+                                                area.category
+                                            ) ||
+                                            "Teaching"
+                                        )}
+                                    </div>
+
+                                    <h3>
+                                        ${title}
+                                    </h3>
+
+                                    ${
+                                        description
+                                            ? `
+                                                <p
+                                                    class="article-related-card-description"
+                                                >
+                                                    ${description}
+                                                </p>
+                                            `
+                                            : ""
+                                    }
+
+                                    ${
+                                        slug
+                                            ? `
+                                                <a
+                                                    class="article-related-card-link"
+                                                    href="teaching-area.html?slug=${slug}"
+                                                >
+                                                    Explore Teaching →
+                                                </a>
+                                            `
+                                            : ""
+                                    }
+
+                                </div>
+
+                            </article>
+                        `;
+
+                    })
+                    .join("");
+
+            relatedTeachingSection.style.display =
+                "block";
+        }
+
+
+        /* =========================================================
+           RELATED RESOURCES
+           ========================================================= */
+
+        function renderRelatedResources(
+            resources
+        ) {
+
+            if (
+                !Array.isArray(resources) ||
+                resources.length === 0
+            ) {
+                return;
+            }
+
+            relatedResourcesGrid.innerHTML =
+                resources
+                    .map(resource => {
+
+                        const title =
+                            escapeHTML(
+                                resource.title
+                            );
+
+                        const description =
+                            escapeHTML(
+                                resource.shortDescription ||
+                                ""
+                            );
+
+                        const slug =
+                            resource.slug
+                                ? encodeURIComponent(
+                                    resource.slug
+                                )
+                                : "";
+
+                        const image =
+                            resource.image
+                                ? sanityImageUrl(
+                                    resource.image,
+                                    800
+                                )
+                                : "";
+
+                        const imageMarkup =
+                            image
+                                ? `
+                                    <img
+                                        class="article-related-card-image"
+                                        src="${image}"
+                                        alt="${title}"
+                                        loading="lazy"
+                                        decoding="async"
+                                    >
+                                `
+                                : `
+                                    <div
+                                        class="article-related-card-no-image"
+                                    >
+                                        Resource
+                                    </div>
+                                `;
+
+
+                        return `
+                            <article
+                                class="article-related-card"
+                            >
+
+                                ${imageMarkup}
+
+                                <div
+                                    class="article-related-card-content"
+                                >
+
+                                    <div
+                                        class="article-related-card-type"
+                                    >
+                                        ${escapeHTML(
+                                            formatLabel(
+                                                resource.resourceType
+                                            ) ||
+                                            "Resource"
+                                        )}
+                                    </div>
+
+                                    <h3>
+                                        ${title}
+                                    </h3>
+
+                                    ${
+                                        description
+                                            ? `
+                                                <p
+                                                    class="article-related-card-description"
+                                                >
+                                                    ${description}
+                                                </p>
+                                            `
+                                            : ""
+                                    }
+
+                                    ${
+                                        slug
+                                            ? `
+                                                <a
+                                                    class="article-related-card-link"
+                                                    href="resource.html?slug=${slug}"
+                                                >
+                                                    Open Resource →
+                                                </a>
+                                            `
+                                            : ""
+                                    }
+
+                                </div>
+
+                            </article>
+                        `;
+
+                    })
+                    .join("");
+
+            relatedResourcesSection.style.display =
+                "block";
+        }
+
+
+        /* =========================================================
+           SHOW RELATED CONTENT
+           ========================================================= */
+
+        function renderRelatedContent(
+            article
+        ) {
+
+            const projects =
+                Array.isArray(
+                    article.relatedProjects
+                )
+                    ? article.relatedProjects
+                    : [];
+
+
+            const teachingAreas =
+                Array.isArray(
+                    article.relatedTeachingAreas
+                )
+                    ? article.relatedTeachingAreas.filter(
+                        area =>
+                            area &&
+                            area.published !== false
+                    )
+                    : [];
+
+
+            const resources =
+                Array.isArray(
+                    article.relatedResources
+                )
+                    ? article.relatedResources.filter(
+                        resource =>
+                            resource &&
+                            resource.published !== false
+                    )
+                    : [];
+
+
+            renderRelatedProjects(
+                projects
+            );
+
+            renderRelatedTeachingAreas(
+                teachingAreas
+            );
+
+            renderRelatedResources(
+                resources
+            );
+
+
+            const hasRelatedContent =
+                projects.length > 0 ||
+                teachingAreas.length > 0 ||
+                resources.length > 0;
+
+
+            if (hasRelatedContent) {
+
+                articleRelated.style.display =
+                    "block";
+            }
+        }
+
+
+        /* =========================================================
+           SEO / SOCIAL METADATA
+           ========================================================= */
+
+        function updateArticleSEO(
+            article
+        ) {
+
+            const title =
+                article.seoTitle ||
+                `${article.title} | Tonto Creatives`;
+
+
+            const description =
+                article.seoDescription ||
+                article.excerpt ||
+                "Articles, insights and practical ideas from Tonto Creatives.";
+
+
+            const image =
+                article.seoImage?.asset?.url ||
+                article.featuredImage?.asset?.url ||
+                "";
+
+
+            const imageUrl =
+                image
+                    ? sanityImageUrl(
+                        image,
+                        1600
+                    )
+                    : "";
+
+
+            const canonicalUrl =
+                window.location.href;
+
+
+            document.title =
+                title;
+
+
+            updateMetaTag(
+                'meta[name="description"]',
+                description
+            );
+
+
+            updateMetaTag(
+                'meta[property="og:title"]',
+                title
+            );
+
+
+            updateMetaTag(
+                'meta[property="og:description"]',
+                description
+            );
+
+
+            updateMetaTag(
+                'meta[property="og:image"]',
+                imageUrl
+            );
+
+
+            updateMetaTag(
+                'meta[property="og:url"]',
+                canonicalUrl
+            );
+
+
+            updateMetaTag(
+                'meta[name="twitter:title"]',
+                title
+            );
+
+
+            updateMetaTag(
+                'meta[name="twitter:description"]',
+                description
+            );
+
+
+            updateMetaTag(
+                'meta[name="twitter:image"]',
+                imageUrl
+            );
+
+
+            const canonical =
+                document.querySelector(
+                    'link[rel="canonical"]'
+                );
+
+
+            if (canonical) {
+
+                canonical.setAttribute(
+                    "href",
+                    canonicalUrl
+                );
+            }
+        }
+
+
+        /* =========================================================
+           RENDER ARTICLE
+           ========================================================= */
+
+        function renderArticle(
+            article
+        ) {
+
+            if (!article) {
+
+                showError(
+                    "The article you're looking for could not be found."
+                );
+
+                return;
+            }
+
+
+            /* ---------------------------------------------
+               TITLE
+               --------------------------------------------- */
+
+            articleTitle.textContent =
+                article.title ||
+                "Untitled Article";
+
+
+            /* ---------------------------------------------
+               EXCERPT
+               --------------------------------------------- */
+
+            if (article.excerpt) {
+
+                articleExcerpt.textContent =
+                    article.excerpt;
+
+                articleExcerpt.style.display =
+                    "block";
+
+            } else {
+
+                articleExcerpt.style.display =
+                    "none";
+            }
+
+
+            /* ---------------------------------------------
+               CATEGORY
+               --------------------------------------------- */
+
+            if (article.category) {
+
+                articleCategory.textContent =
+                    formatLabel(
+                        article.category
+                    );
+
+                articleCategory.style.display =
+                    "inline-flex";
+
+            } else {
+
+                articleCategory.style.display =
+                    "none";
+            }
+
+
+            /* ---------------------------------------------
+               AUTHOR
+               --------------------------------------------- */
+
+            const author =
+                article.author ||
+                "Tony";
+
+
+            articleAuthor.textContent =
+                author;
+
+
+            authorName.textContent =
+                author;
+
+
+            authorAvatar.textContent =
+                author
+                    .trim()
+                    .charAt(0)
+                    .toUpperCase() ||
+                "T";
+
+
+            /* ---------------------------------------------
+               DATE
+               --------------------------------------------- */
+
+            const formattedDate =
+                formatDate(
+                    article.publishedAt
+                );
+
+
+            if (formattedDate) {
+
+                articleDate.textContent =
+                    formattedDate;
+
+                articleDateWrapper.style.display =
+                    "inline-flex";
+
+            } else {
+
+                articleDateWrapper.style.display =
+                    "none";
+            }
+
+
+            /* ---------------------------------------------
+               READING TIME
+               --------------------------------------------- */
+
+            if (
+                article.readingTime &&
+                Number(
+                    article.readingTime
+                ) > 0
+            ) {
+
+                articleReadingTime.textContent =
+                    `${article.readingTime} min read`;
+
+                articleReadingWrapper.style.display =
+                    "inline-flex";
+
+            } else {
+
+                articleReadingWrapper.style.display =
+                    "none";
+            }
+
+
+            /* ---------------------------------------------
+               FEATURED IMAGE
+               --------------------------------------------- */
+
+            const featuredImage =
+                article.featuredImage?.asset?.url ||
+                "";
+
+
+            if (featuredImage) {
+
+                articleImage.src =
+                    sanityImageUrl(
+                        featuredImage,
+                        1600
+                    );
+
+
+                articleImage.alt =
+                    article.title ||
+                    "Article image";
+
+
+                articleImage.loading =
+                    "eager";
+
+
+                articleImage.fetchPriority =
+                    "high";
+
+
+                articleImage.decoding =
+                    "async";
+
+
+                articleBanner.style.display =
+                    "block";
+
+            } else {
+
+                articleBanner.style.display =
+                    "none";
+            }
+
+
+            /* ---------------------------------------------
+               BODY
+               --------------------------------------------- */
+
+            articleBody.innerHTML =
+                renderPortableText(
+                    article.body
+                );
+
+
+            /* ---------------------------------------------
+               TAGS
+               --------------------------------------------- */
+
+            if (
+                Array.isArray(
+                    article.tags
+                ) &&
+                article.tags.length
+            ) {
+
+                articleTags.innerHTML =
+                    article.tags
+                        .map(
+                            tag => `
+                                <span
+                                    class="article-tag"
+                                >
+                                    ${escapeHTML(
+                                        tag
+                                    )}
+                                </span>
+                            `
+                        )
+                        .join("");
+
+
+                articleTags.style.display =
+                    "flex";
+
+            } else {
+
+                articleTags.style.display =
+                    "none";
+            }
+
+
+            /* ---------------------------------------------
+               RELATED CONTENT
+               --------------------------------------------- */
+
+            renderRelatedContent(
+                article
+            );
+
+
+            /* ---------------------------------------------
+               SEO
+               --------------------------------------------- */
+
+            updateArticleSEO(
+                article
+            );
+
+
+            /* ---------------------------------------------
+               SHOW PAGE
+               --------------------------------------------- */
+
+            loadingState.style.display =
+                "none";
+
+
+            errorState.style.display =
+                "none";
+
+
+            articlePage.style.display =
+                "block";
+        }
+
+
+        /* =========================================================
+           LOAD ARTICLE
+           ========================================================= */
+
+        async function loadArticle() {
+
+            if (!requestedSlug) {
+
+                showError(
+                    "No article was specified."
+                );
+
+                return;
+            }
+
+
+            /*
+            =====================================================
+            QUERY ONLY THE REQUESTED ARTICLE
+
+            - Drafts are excluded.
+            - A valid slug is required.
+            - publishedAt is required.
+            - Related Teaching/Resource items include their
+              published status so unpublished content can be
+              hidden from the public article page.
+            =====================================================
+            */
+
+            const query = `
+
+                *[
+                    _type == "article" &&
+                    !(_id in path("drafts.**")) &&
+                    defined(slug.current) &&
+                    defined(publishedAt) &&
+                    slug.current == $slug
+                ][0]
+
+                {
+
+                    _id,
+
+                    title,
+
+                    "slug":
+                        slug.current,
+
+                    excerpt,
+
+                    category,
+
+                    featuredImage,
+
+                    publishedAt,
+
+                    author,
+
+                    readingTime,
+
+                    tags,
+
+                    body,
+
+                    seoTitle,
+
+                    seoDescription,
+
+                    seoImage,
+
+                    featured,
+
+
+                    "relatedProjects":
+                        relatedProjects[]->{
+
+                            _id,
+
+                            title,
+
+                            "slug":
+                                slug.current,
+
+                            shortDescription,
+
+                            projectType,
+
+                            "image":
+                                coverImage.asset->url
+
+                        },
+
+
+                    "relatedTeachingAreas":
+                        relatedTeachingAreas[]->{
+
+                            _id,
+
+                            title,
+
+                            "slug":
+                                slug.current,
+
+                            shortDescription,
+
+                            category,
+
+                            published,
+
+                            "image":
+                                coverImage.asset->url
+
+                        },
+
+
+                    "relatedResources":
+                        relatedResources[]->{
+
+                            _id,
+
+                            title,
+
+                            "slug":
+                                slug.current,
+
+                            resourceType,
+
+                            shortDescription,
+
+                            difficulty,
+
+                            published,
+
+                            "image":
+                                coverImage.asset->url
+
+                        }
+
+                }
+
+            `;
+
+
+            const url =
+                `${SANITY_API_URL}?query=${encodeURIComponent(
+                    query
+                )}&$slug=${encodeURIComponent(
+                    JSON.stringify(
+                        requestedSlug
+                    )
+                )}`;
+
+
+            try {
+
+                const response =
+                    await fetch(
+                        url
+                    );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        `Sanity request failed with status ${response.status}`
+                    );
+                }
+
+
+                const data =
+                    await response.json();
+
+
+                const article =
+                    data.result;
+
+
+                renderArticle(
+                    article
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Article loading error:",
+                    error
+                );
+
+
+                showError(
+                    "Something went wrong while loading this article. Please try again."
+                );
+            }
+        }
+
+
+        /* =========================================================
+           START
+           ========================================================= */
+
+        loadArticle();
+
+    </script>
+
+</body>
+
+</html>

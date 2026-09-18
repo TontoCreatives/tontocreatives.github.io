@@ -1,183 +1,1704 @@
-// ===================================================
-//                 PORTFOLIO DATA ARRAY
-// ===================================================
-const portfolioData = [
-    {
-        id: "beyond_ruins",
-        title: "Beyond the Ruins — Bible Study",
-        category: "Church / Event Media • Affinity",
-        image: "images/portfolio/beyond.jpg",
-        description: "Promotional event poster featuring high-impact condensed typography, atmospheric backlighting composition, and a disciplined dark-mode contrast hierarchy to evoke depth and thematic resonance."
-    },
-    {
-        id: "summit",
-        title: "Leadership & Strategy Summit",
-        category: "Brand & Event Design • Photoshop",
-        image: "images/portfolio/summit.jpg",
-        description: "Promotional poster designed in Photoshop for Kayole Archdeaconry. Features dynamic typography hierarchy, custom subtle texture overlays, and a balanced split-color palette to convey authority and executive engagement."
-    },
-    {
-        id: "hotseat",
-        title: "Hot Seat Poster",
-        category: "Church / Event Media",
-        image: "images/portfolio/hotseat.jpg",
-        description: "Created in Photoshop using custom depth layering to isolate subjects from background atmospheric effects and text."
-    },
-    {
-        id: "training_flyer",
-        title: "ICT Training Workshop",
-        category: "Education / Training",
-        image: "images/portfolio/training_flyer.jpg",
-        description: "High-contrast promotional material designed for instructional clarity and visual hierarchy."
-    },
-    {
-        id: "graphic_design",
-        title: "Graphic Design Mastery",
-        category: "Course Promo",
-        image: "images/portfolio/graphic_design.jpg",
-        description: "Modern visual identity design emphasizing core design principles and visual balance."
-    },
-    {
-        id: "education",
-        title: "Leading With Love Seminar",
-        category: "Leadership",
-        image: "images/portfolio/education.jpg",
-        description: "Clean typographic structure paired with warm, engaging event aesthetics."
-    },
-    {
-        id: "symposium",
-        title: "Reimagining Education",
-        category: "Conference",
-        image: "images/portfolio/symposium.jpg",
-        description: "Professional layout tailored for academic and professional event branding."
-    },
-    {
-        id: "jersey",
-        title: "Jersey Sunday Poster",
-        category: "Event Media",
-        image: "images/portfolio/jersey.jpg",
-        description: "Vibrant sports-themed branding with dark-mode aesthetic and dynamic lighting."
-    },
-    {
-        id: "sea_of_faces",
-        title: "Sea of Faces",
-        category: "Creative Media",
-        image: "images/portfolio/sea_of_faces.jpg",
-        description: "Atmospheric visual composition utilizing depth, mood, and dramatic contrast."
-    },
-    {
-        id: "june_sunday",
-        title: "One Family Worship Service",
-        category: "Church / Community",
-        image: "images/portfolio/28th_june_sunday_2026.jpg",
-        description: "Balanced event publicity focusing on focal points and clean information hierarchy."
-    },
-    {
-        id: "youth_sunday",
-        title: "Youth Sunday — St. Luke's",
-        category: "Youth Event",
-        image: "images/portfolio/youth_sunday_st._lukes.jpg",
-        description: "Bold typography combined with energetic visual elements for modern youth outreach."
+/* =========================================================
+   TONTO CREATIVES
+   Main JavaScript
+   Portfolio · Sanity CMS · Dynamic Filters
+   Featured Project · Teaching Areas · Articles
+========================================================= */
+
+
+/* =========================================================
+   SANITY CONFIGURATION
+========================================================= */
+
+const SANITY_PROJECT_ID = "6mgp6u1k";
+const SANITY_DATASET = "production";
+const SANITY_API_VERSION = "v2025-05-01";
+
+const SANITY_API_URL =
+    `https://${SANITY_PROJECT_ID}.api.sanity.io/${SANITY_API_VERSION}/data/query/${SANITY_DATASET}`;
+
+
+/* =========================================================
+   HOMEPAGE EDITORIAL CONTROL
+========================================================= */
+
+/*
+   Change ONLY this value when you want to feature
+   a different project on the homepage.
+*/
+
+const FEATURED_PROJECT_SLUG = "beyond-the-ruins";
+
+
+/* =========================================================
+   DOM ELEMENTS
+========================================================= */
+
+const portfolioGrid =
+    document.getElementById("portfolio-grid");
+
+const portfolioFilters =
+    document.getElementById("portfolio-filters");
+
+const teachingGrid =
+    document.getElementById("teaching-grid");
+
+const articlesGrid =
+    document.getElementById("articles-grid");
+
+
+/* =========================================================
+   PROJECT DATA
+========================================================= */
+
+let portfolioData = [];
+
+
+/* =========================================================
+   TEACHING DATA
+========================================================= */
+
+let teachingData = [];
+
+
+/* =========================================================
+   ARTICLE DATA
+========================================================= */
+
+let articleData = [];
+
+
+/* =========================================================
+   PROJECT CATEGORY LABELS
+========================================================= */
+
+const CATEGORY_LABELS = {
+
+    "brand-identity":
+        "Brand Identity",
+
+    "graphic-design":
+        "Graphic Design",
+
+    "web-development":
+        "Web Development",
+
+    "ict-technology":
+        "ICT & Technology",
+
+    "automation":
+        "Automation",
+
+    "photography-media":
+        "Photography & Media",
+
+    "ui-ux":
+        "UI / UX",
+
+    "education":
+        "Education",
+
+    "other":
+        "Other"
+
+};
+
+
+/* =========================================================
+   TEACHING CATEGORY LABELS
+========================================================= */
+
+const TEACHING_CATEGORY_LABELS = {
+
+    "office-productivity":
+        "Microsoft Office & Productivity",
+
+    "web-development":
+        "Web Development",
+
+    "ict-systems":
+        "ICT & Systems",
+
+    "graphic-design":
+        "Graphic Design",
+
+    "digital-literacy":
+        "Digital Literacy",
+
+    "accounting-software":
+        "Accounting Software",
+
+    "other":
+        "Other"
+
+};
+
+
+/* =========================================================
+   ARTICLE CATEGORY LABELS
+========================================================= */
+
+const ARTICLE_CATEGORY_LABELS = {
+
+    "graphic-design":
+        "Graphic Design",
+
+    "ict-technology":
+        "ICT & Technology",
+
+    "education":
+        "Education",
+
+    "hardware":
+        "Hardware",
+
+    "web-digital":
+        "Web & Digital",
+
+    "personal-professional":
+        "Personal / Professional"
+
+};
+
+
+/* =========================================================
+   FORMAT PROJECT CATEGORY
+========================================================= */
+
+function formatCategory(category) {
+
+    return CATEGORY_LABELS[category] || "Project";
+
+}
+
+
+/* =========================================================
+   FORMAT TEACHING CATEGORY
+========================================================= */
+
+function formatTeachingCategory(category) {
+
+    return (
+        TEACHING_CATEGORY_LABELS[category] ||
+        "Teaching"
+    );
+
+}
+
+
+/* =========================================================
+   FORMAT ARTICLE CATEGORY
+========================================================= */
+
+function formatArticleCategory(category) {
+
+    return (
+        ARTICLE_CATEGORY_LABELS[category] ||
+        "Article"
+    );
+
+}
+
+
+/* =========================================================
+   FORMAT TEACHING LEVEL
+========================================================= */
+
+function formatTeachingLevel(level) {
+
+    const labels = {
+
+        beginner:
+            "Beginner",
+
+        intermediate:
+            "Intermediate",
+
+        advanced:
+            "Advanced",
+
+        mixed:
+            "Mixed Levels"
+
+    };
+
+    return (
+        labels[level] ||
+        level ||
+        ""
+    );
+
+}
+
+
+/* =========================================================
+   FORMAT ARTICLE DATE
+========================================================= */
+
+function formatArticleDate(date) {
+
+    if (!date) {
+        return "";
     }
-];
 
-// ===================================================
-//         DYNAMIC RENDER & LIGHTBOX MODAL LOGIC
-// ===================================================
-document.addEventListener("DOMContentLoaded", () => {
-    const gridContainer = document.getElementById("portfolio-grid");
-    const modal = document.getElementById("image-modal");
-    const modalImg = document.getElementById("modal-img");
-    const closeModal = document.querySelector(".modal-close");
-    const likeBtn = document.getElementById("like-btn");
-    const likeCountText = document.getElementById("like-count");
 
-    // Local Storage for Likes tracking
-    let likesData = JSON.parse(localStorage.getItem("portfolio_likes")) || {};
-    let currentActiveId = null;
+    const parsedDate =
+        new Date(date);
 
-    // 1. Render Portfolio Cards dynamically
-    if (gridContainer) {
-        gridContainer.innerHTML = portfolioData.map(item => `
-            <article class="portfolio-card" data-id="${item.id}" data-src="${item.image}">
-                <div class="card-image">
-                    <img src="${item.image}" alt="${item.title}" loading="lazy">
-                </div>
-                <div class="card-info">
-                    <span class="category">${item.category}</span>
-                    <h3>${item.title}</h3>
-                    <p>${item.description}</p>
-                </div>
-            </article>
-        `).join('');
+
+    if (Number.isNaN(
+        parsedDate.getTime()
+    )) {
+
+        return "";
+
     }
 
-    // 2. Attach Click Event to each Card to Open Modal
-    const cards = document.querySelectorAll(".portfolio-card");
-    cards.forEach(card => {
-        card.addEventListener("click", () => {
-            const imageSrc = card.getAttribute("data-src");
-            const posterId = card.getAttribute("data-id");
 
-            currentActiveId = posterId;
-            modalImg.src = imageSrc;
-            modal.style.display = "flex";
+    return parsedDate.toLocaleDateString(
+        "en-GB",
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }
+    );
 
-            // Update Likes Display for selected poster
-            updateLikeButtonState(posterId);
-        });
+}
+
+
+/* =========================================================
+   FORMAT ARTICLE READING TIME
+========================================================= */
+
+function formatReadingTime(minutes) {
+
+    if (
+        minutes === null ||
+        minutes === undefined ||
+        minutes === ""
+    ) {
+
+        return "";
+
+    }
+
+
+    const value =
+        Number(minutes);
+
+
+    if (
+        Number.isNaN(value) ||
+        value <= 0
+    ) {
+
+        return "";
+
+    }
+
+
+    return `${value} min read`;
+
+}
+
+
+/* =========================================================
+   LOAD PROJECTS FROM SANITY
+========================================================= */
+
+async function loadProjectsFromSanity() {
+
+    if (!portfolioGrid) {
+
+        console.warn(
+            "Portfolio grid was not found."
+        );
+
+        return;
+
+    }
+
+
+    const query = `
+        *[
+            _type == "project" &&
+            defined(slug.current) &&
+            (!defined(published) || published == true)
+        ]
+        | order(date desc)
+        {
+            _id,
+            title,
+            "slug": slug.current,
+            projectType,
+            shortDescription,
+            "image": coverImage.asset->url,
+            client,
+            date,
+            services,
+            tools,
+            featured,
+            tags
+        }
+    `;
+
+
+    const apiUrl =
+        `${SANITY_API_URL}?query=${encodeURIComponent(query)}`;
+
+
+    try {
+
+        console.log(
+            "Loading projects from Sanity..."
+        );
+
+
+        const response =
+            await fetch(apiUrl);
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Sanity request failed: ${response.status}`
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        portfolioData =
+            data.result || [];
+
+
+        console.log(
+            `Loaded ${portfolioData.length} project(s) from Sanity.`
+        );
+
+
+        buildPortfolioFilters();
+
+
+        renderFeaturedProject();
+
+
+        renderPortfolio();
+
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load projects from Sanity:",
+            error
+        );
+
+
+        portfolioGrid.innerHTML = `
+            <div class="portfolio-error">
+
+                <p>
+                    Unable to load projects right now.
+                </p>
+
+                <p>
+                    Please refresh the page and try again.
+                </p>
+
+            </div>
+        `;
+
+    }
+
+}
+
+
+/* =========================================================
+   LOAD TEACHING AREAS FROM SANITY
+========================================================= */
+
+async function loadTeachingFromSanity() {
+
+    if (!teachingGrid) {
+
+        console.warn(
+            "Teaching grid was not found."
+        );
+
+        return;
+
+    }
+
+
+    const query = `
+        *[
+            _type == "teaching" &&
+            published == true &&
+            featured == true &&
+            defined(slug.current)
+        ]
+        | order(coalesce(order, 999) asc, title asc)
+        {
+            _id,
+            title,
+            "slug": slug.current,
+            category,
+            shortDescription,
+            level,
+            topics,
+            "image": coverImage.asset->url,
+            featured,
+            published,
+            order
+        }
+    `;
+
+
+    const apiUrl =
+        `${SANITY_API_URL}?query=${encodeURIComponent(query)}`;
+
+
+    try {
+
+        console.log(
+            "Loading teaching areas from Sanity..."
+        );
+
+
+        const response =
+            await fetch(apiUrl);
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Sanity request failed: ${response.status}`
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        teachingData =
+            data.result || [];
+
+
+        console.log(
+            `Loaded ${teachingData.length} featured teaching area(s) from Sanity.`
+        );
+
+
+        renderTeachingAreas();
+
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load teaching areas from Sanity:",
+            error
+        );
+
+
+        teachingGrid.innerHTML = `
+            <div class="teaching-empty">
+
+                <p>
+                    Teaching information could not be loaded right now.
+                </p>
+
+            </div>
+        `;
+
+    }
+
+}
+
+
+/* =========================================================
+   RENDER TEACHING AREAS
+========================================================= */
+
+function renderTeachingAreas() {
+
+    if (!teachingGrid) {
+        return;
+    }
+
+
+    if (teachingData.length === 0) {
+
+        teachingGrid.innerHTML = `
+            <div class="teaching-empty">
+
+                <p>
+                    Teaching resources are being prepared.
+                </p>
+
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    const featuredTeaching =
+        teachingData.slice(0, 4);
+
+
+    teachingGrid.innerHTML =
+        featuredTeaching
+            .map(area => {
+
+                const title =
+                    area.title ||
+                    "Teaching Area";
+
+
+                const category =
+                    formatTeachingCategory(
+                        area.category
+                    );
+
+
+                const description =
+                    area.shortDescription ||
+                    "Practical learning resources by Tonto Creatives.";
+
+
+                const level =
+                    formatTeachingLevel(
+                        area.level
+                    );
+
+
+                const image =
+                    area.image ||
+                    "";
+
+
+                const slug =
+                    area.slug ||
+                    "";
+
+
+                return `
+                    <article class="teaching-card">
+
+                        ${
+                            image
+                                ? `
+                                    <div class="teaching-card-image">
+
+                                        <img
+                                            src="${escapeHTML(image)}"
+                                            alt="${escapeHTML(title)}"
+                                            loading="lazy"
+                                            decoding="async">
+
+                                    </div>
+                                `
+                                : ""
+                        }
+
+
+                        <div class="teaching-card-content">
+
+                            <span>
+                                ${escapeHTML(category)}
+                            </span>
+
+
+                            <h3>
+                                ${escapeHTML(title)}
+                            </h3>
+
+
+                            <p>
+                                ${escapeHTML(description)}
+                            </p>
+
+
+                            ${
+                                level
+                                    ? `
+                                        <small class="teaching-level">
+                                            ${escapeHTML(level)}
+                                        </small>
+                                    `
+                                    : ""
+                            }
+
+
+                            ${
+                                slug
+                                    ? `
+                                        <a
+                                            href="teaching-area.html?slug=${encodeURIComponent(slug)}"
+                                            class="teaching-link">
+
+                                            Explore Teaching →
+
+                                        </a>
+                                    `
+                                    : ""
+                            }
+
+                        </div>
+
+                    </article>
+                `;
+
+            })
+            .join("");
+
+}
+
+
+/* =========================================================
+   LOAD ARTICLES FROM SANITY
+========================================================= */
+
+async function loadArticlesFromSanity() {
+
+    if (!articlesGrid) {
+
+        console.warn(
+            "Articles grid was not found."
+        );
+
+        return;
+
+    }
+
+
+    /*
+       Articles are considered published when:
+
+       1. They are not drafts.
+       2. They have a publication date.
+       3. They have a valid slug.
+
+       This matches the publishing logic used
+       by the dynamic article page.
+    */
+
+    const query = `
+        *[
+            _type == "article" &&
+            !(_id in path("drafts.**")) &&
+            defined(slug.current) &&
+            defined(publishedAt)
+        ]
+        | order(publishedAt desc)
+        {
+            _id,
+            title,
+            "slug": slug.current,
+            excerpt,
+            category,
+            publishedAt,
+            readingTime,
+            "image": featuredImage.asset->url,
+            featured
+        }
+    `;
+
+
+    const apiUrl =
+        `${SANITY_API_URL}?query=${encodeURIComponent(query)}`;
+
+
+    try {
+
+        console.log(
+            "Loading articles from Sanity..."
+        );
+
+
+        const response =
+            await fetch(apiUrl);
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Sanity request failed: ${response.status}`
+            );
+
+        }
+
+
+        const data =
+            await response.json();
+
+
+        articleData =
+            data.result || [];
+
+
+        console.log(
+            `Loaded ${articleData.length} article(s) from Sanity.`
+        );
+
+
+        renderArticles();
+
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load articles from Sanity:",
+            error
+        );
+
+
+        articlesGrid.innerHTML = `
+            <div class="articles-empty">
+
+                <p>
+                    Articles could not be loaded right now.
+                </p>
+
+                <p>
+                    Please refresh the page and try again.
+                </p>
+
+            </div>
+        `;
+
+    }
+
+}
+
+
+/* =========================================================
+   RENDER ARTICLES
+========================================================= */
+
+function renderArticles() {
+
+    if (!articlesGrid) {
+        return;
+    }
+
+
+    if (articleData.length === 0) {
+
+        articlesGrid.innerHTML = `
+            <div class="articles-empty">
+
+                <p>
+                    Articles and insights are being prepared.
+                </p>
+
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    /*
+       Editorial logic:
+
+       If featured articles exist,
+       use them first.
+
+       Otherwise use the newest articles.
+
+       The homepage remains limited to four cards.
+    */
+
+    const featuredArticles =
+        articleData.filter(
+            article =>
+                article.featured === true
+        );
+
+
+    let articlesToDisplay;
+
+
+    if (featuredArticles.length > 0) {
+
+        articlesToDisplay =
+            featuredArticles.slice(0, 4);
+
+    } else {
+
+        articlesToDisplay =
+            articleData.slice(0, 4);
+
+    }
+
+
+    articlesGrid.innerHTML =
+        articlesToDisplay
+            .map(article => {
+
+                const title =
+                    article.title ||
+                    "Untitled Article";
+
+
+                const category =
+                    formatArticleCategory(
+                        article.category
+                    );
+
+
+                const excerpt =
+                    article.excerpt ||
+                    "Insights and practical ideas from Tonto Creatives.";
+
+
+                const date =
+                    formatArticleDate(
+                        article.publishedAt
+                    );
+
+
+                const readingTime =
+                    formatReadingTime(
+                        article.readingTime
+                    );
+
+
+                const slug =
+                    article.slug ||
+                    "";
+
+
+                const metaItems = [];
+
+
+                if (readingTime) {
+
+                    metaItems.push(
+                        `<span>${escapeHTML(readingTime)}</span>`
+                    );
+
+                }
+
+
+                if (date) {
+
+                    metaItems.push(
+                        `<span>${escapeHTML(date)}</span>`
+                    );
+
+                }
+
+
+                return `
+                    <article class="article-card">
+
+                        <span class="article-category">
+                            ${escapeHTML(category)}
+                        </span>
+
+
+                        <h3>
+                            ${escapeHTML(title)}
+                        </h3>
+
+
+                        <p>
+                            ${escapeHTML(excerpt)}
+                        </p>
+
+
+                        ${
+                            metaItems.length
+                                ? `
+                                    <div class="article-meta">
+
+                                        ${metaItems.join("")}
+
+                                    </div>
+                                `
+                                : ""
+                        }
+
+
+                        ${
+                            slug
+                                ? `
+                                    <a
+                                        href="article.html?slug=${encodeURIComponent(slug)}">
+
+                                        Read Article →
+
+                                    </a>
+                                `
+                                : `
+                                    <span>
+                                        Article unavailable
+                                    </span>
+                                `
+                        }
+
+                    </article>
+                `;
+
+            })
+            .join("");
+
+}
+
+
+/* =========================================================
+   BUILD DYNAMIC PORTFOLIO FILTERS
+========================================================= */
+
+function buildPortfolioFilters() {
+
+    if (!portfolioFilters) {
+        return;
+    }
+
+
+    portfolioFilters.innerHTML = `
+        <button
+            class="filter-btn active"
+            data-filter="all">
+
+            All
+
+        </button>
+    `;
+
+
+    const categories = [
+        ...new Set(
+            portfolioData
+                .map(
+                    project =>
+                        project.projectType
+                )
+                .filter(Boolean)
+        )
+    ];
+
+
+    const preferredOrder = [
+
+        "graphic-design",
+        "brand-identity",
+        "web-development",
+        "ict-technology",
+        "automation",
+        "ui-ux",
+        "photography-media",
+        "education",
+        "other"
+
+    ];
+
+
+    categories.sort((a, b) => {
+
+        const indexA =
+            preferredOrder.indexOf(a);
+
+        const indexB =
+            preferredOrder.indexOf(b);
+
+
+        if (
+            indexA === -1 &&
+            indexB === -1
+        ) {
+
+            return formatCategory(a)
+                .localeCompare(
+                    formatCategory(b)
+                );
+
+        }
+
+
+        if (indexA === -1) {
+            return 1;
+        }
+
+
+        if (indexB === -1) {
+            return -1;
+        }
+
+
+        return indexA - indexB;
+
     });
 
-    // 3. Close Modal handlers
-    if (closeModal) {
-        closeModal.addEventListener("click", () => {
-            modal.style.display = "none";
-        });
-    }
 
-    if (modal) {
-        modal.addEventListener("click", (e) => {
-            if (e.target === modal) {
-                modal.style.display = "none";
-            }
-        });
-    }
+    categories.forEach(category => {
 
-    // 4. Like Button Click Handler
-    if (likeBtn) {
-        likeBtn.addEventListener("click", () => {
-            if (!currentActiveId) return;
+        const button =
+            document.createElement("button");
 
-            if (!likesData[currentActiveId]) {
-                likesData[currentActiveId] = { count: 1, liked: true };
-            } else {
-                if (likesData[currentActiveId].liked) {
-                    likesData[currentActiveId].count--;
-                    likesData[currentActiveId].liked = false;
-                } else {
-                    likesData[currentActiveId].count++;
-                    likesData[currentActiveId].liked = true;
+
+        button.className =
+            "filter-btn";
+
+
+        button.dataset.filter =
+            category;
+
+
+        button.textContent =
+            formatCategory(category);
+
+
+        portfolioFilters.appendChild(
+            button
+        );
+
+    });
+
+
+    portfolioFilters
+        .querySelectorAll(".filter-btn")
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                () => {
+
+                    portfolioFilters
+                        .querySelectorAll(
+                            ".filter-btn"
+                        )
+                        .forEach(btn => {
+
+                            btn.classList.remove(
+                                "active"
+                            );
+
+                        });
+
+
+                    button.classList.add(
+                        "active"
+                    );
+
+
+                    const filter =
+                        button.dataset.filter ||
+                        "all";
+
+
+                    renderPortfolio(
+                        filter
+                    );
+
                 }
-            }
+            );
 
-            // Save to browser memory
-            localStorage.setItem("portfolio_likes", JSON.stringify(likesData));
-            updateLikeButtonState(currentActiveId);
         });
+
+}
+
+
+/* =========================================================
+   RENDER PORTFOLIO
+========================================================= */
+
+function renderPortfolio(filter = "all") {
+
+    if (!portfolioGrid) {
+        return;
     }
 
-    // Helper: Update Like UI
-    function updateLikeButtonState(id) {
-        const itemLikes = likesData[id] || { count: 0, liked: false };
-        const count = itemLikes.count;
-        const isLiked = itemLikes.liked;
 
-        if (isLiked) {
-            likeBtn.classList.add("liked");
-            likeCountText.textContent = `Liked (${count})`;
-        } else {
-            likeBtn.classList.remove("liked");
-            likeCountText.textContent = count > 0 ? `Like (${count})` : "Like";
+    let projects =
+        portfolioData;
+
+
+    if (filter !== "all") {
+
+        projects =
+            portfolioData.filter(
+                project =>
+                    project.projectType ===
+                    filter
+            );
+
+    }
+
+
+    if (projects.length === 0) {
+
+        portfolioGrid.innerHTML = `
+            <div class="portfolio-empty">
+
+                <p>
+                    No projects found in this category yet.
+                </p>
+
+            </div>
+        `;
+
+        return;
+
+    }
+
+
+    portfolioGrid.innerHTML =
+        projects
+            .map(project => {
+
+                const title =
+                    project.title ||
+                    "Untitled Project";
+
+
+                const category =
+                    formatCategory(
+                        project.projectType
+                    );
+
+
+                const description =
+                    project.shortDescription ||
+                    "A project by Tonto Creatives.";
+
+
+                const image =
+                    project.image ||
+                    "images/portfolio/placeholder.jpg";
+
+
+                const slug =
+                    project.slug ||
+                    "";
+
+
+                return `
+                    <article class="portfolio-card">
+
+                        <div class="portfolio-image">
+
+                            <img
+                                src="${escapeHTML(image)}"
+                                alt="${escapeHTML(title)}"
+                                loading="lazy"
+                                decoding="async">
+
+                        </div>
+
+
+                        <div class="portfolio-info">
+
+                            <p class="portfolio-category">
+                                ${escapeHTML(category)}
+                            </p>
+
+
+                            <h3>
+                                ${escapeHTML(title)}
+                            </h3>
+
+
+                            <p class="portfolio-description">
+                                ${escapeHTML(description)}
+                            </p>
+
+
+                            ${
+                                slug
+                                    ? `
+                                        <a
+                                            href="project.html?slug=${encodeURIComponent(slug)}"
+                                            class="project-link">
+
+                                            View Project →
+
+                                        </a>
+                                    `
+                                    : `
+                                        <span
+                                            class="project-link disabled">
+
+                                            Project unavailable
+
+                                        </span>
+                                    `
+                            }
+
+                        </div>
+
+                    </article>
+                `;
+
+            })
+            .join("");
+
+}
+
+
+/* =========================================================
+   FEATURED PROJECT
+========================================================= */
+
+function renderFeaturedProject() {
+
+    const section =
+        document.getElementById(
+            "featured-project"
+        );
+
+
+    if (!section) {
+        return;
+    }
+
+
+    const project =
+        portfolioData.find(
+            item =>
+                item.slug ===
+                FEATURED_PROJECT_SLUG
+        );
+
+
+    if (!project) {
+
+        console.warn(
+            "Featured project was not found:",
+            FEATURED_PROJECT_SLUG
+        );
+
+
+        section.style.display =
+            "none";
+
+
+        return;
+
+    }
+
+
+    const image =
+        document.getElementById(
+            "featured-project-image"
+        );
+
+
+    const title =
+        document.getElementById(
+            "featured-project-title"
+        );
+
+
+    const category =
+        document.getElementById(
+            "featured-project-category"
+        );
+
+
+    const description =
+        document.getElementById(
+            "featured-project-description"
+        );
+
+
+    const link =
+        document.getElementById(
+            "featured-project-link"
+        );
+
+
+    if (image) {
+
+        image.src =
+            project.image || "";
+
+        image.alt =
+            project.title ||
+            "Featured project";
+
+        image.loading =
+            "lazy";
+
+        image.decoding =
+            "async";
+
+    }
+
+
+    if (title) {
+
+        title.textContent =
+            project.title || "";
+
+    }
+
+
+    if (category) {
+
+        category.textContent =
+            formatCategory(
+                project.projectType
+            );
+
+    }
+
+
+    if (description) {
+
+        description.textContent =
+            project.shortDescription ||
+            "Featured project by Tonto Creatives.";
+
+    }
+
+
+    if (link) {
+
+        link.href =
+            `project.html?slug=${encodeURIComponent(
+                project.slug
+            )}`;
+
+    }
+
+}
+
+
+/* =========================================================
+   ESCAPE HTML
+========================================================= */
+
+function escapeHTML(value) {
+
+    if (
+        value === null ||
+        value === undefined
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =========================================================
+   LEGACY / COMPATIBILITY PROJECT MODAL
+========================================================= */
+
+function openProject(projectId) {
+
+    const project =
+        portfolioData.find(
+            item =>
+                item._id === projectId ||
+                item.id === projectId
+        );
+
+
+    if (!project) {
+
+        console.warn(
+            "Project not found:",
+            projectId
+        );
+
+        return;
+
+    }
+
+
+    const modal =
+        document.getElementById(
+            "project-modal"
+        );
+
+
+    if (!modal) {
+
+        if (project.slug) {
+
+            window.location.href =
+                `project.html?slug=${encodeURIComponent(
+                    project.slug
+                )}`;
+
         }
+
+        return;
+
     }
-});
+
+
+    const modalTitle =
+        document.getElementById(
+            "modal-title"
+        );
+
+
+    const modalImage =
+        document.getElementById(
+            "modal-image"
+        );
+
+
+    const modalDescription =
+        document.getElementById(
+            "modal-description"
+        );
+
+
+    if (modalTitle) {
+
+        modalTitle.textContent =
+            project.title || "";
+
+    }
+
+
+    if (modalImage) {
+
+        modalImage.src =
+            project.image || "";
+
+        modalImage.alt =
+            project.title || "";
+
+    }
+
+
+    if (modalDescription) {
+
+        modalDescription.textContent =
+            project.shortDescription || "";
+
+    }
+
+
+    modal.classList.add(
+        "active"
+    );
+
+
+    document.body.classList.add(
+        "modal-open"
+    );
+
+}
+
+
+/* =========================================================
+   CLOSE PROJECT MODAL
+========================================================= */
+
+function closeProject() {
+
+    const modal =
+        document.getElementById(
+            "project-modal"
+        );
+
+
+    if (!modal) {
+        return;
+    }
+
+
+    modal.classList.remove(
+        "active"
+    );
+
+
+    document.body.classList.remove(
+        "modal-open"
+    );
+
+}
+
+
+/* =========================================================
+   MODAL BACKDROP
+========================================================= */
+
+document.addEventListener(
+    "click",
+    event => {
+
+        const modal =
+            document.getElementById(
+                "project-modal"
+            );
+
+
+        if (!modal) {
+            return;
+        }
+
+
+        if (event.target === modal) {
+
+            closeProject();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   ESCAPE KEY
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    event => {
+
+        if (event.key === "Escape") {
+
+            closeProject();
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+function initReveal() {
+
+    const revealElements =
+        document.querySelectorAll(
+            ".reveal, .fade-up, .animate-on-scroll"
+        );
+
+
+    if (!revealElements.length) {
+        return;
+    }
+
+
+    const observer =
+        new IntersectionObserver(
+            entries => {
+
+                entries.forEach(
+                    entry => {
+
+                        if (
+                            entry.isIntersecting
+                        ) {
+
+                            entry.target.classList.add(
+                                "visible"
+                            );
+
+
+                            observer.unobserve(
+                                entry.target
+                            );
+
+                        }
+
+                    }
+                );
+
+            },
+            {
+                threshold: 0.1
+            }
+        );
+
+
+    revealElements.forEach(
+        element => {
+
+            observer.observe(
+                element
+            );
+
+        }
+    );
+
+}
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        /*
+           Sanity portfolio system.
+        */
+
+        loadProjectsFromSanity();
+
+
+        /*
+           Sanity teaching system.
+        */
+
+        loadTeachingFromSanity();
+
+
+        /*
+           Sanity article system.
+        */
+
+        loadArticlesFromSanity();
+
+
+        /*
+           Existing scroll animations.
+        */
+
+        initReveal();
+
+    }
+);

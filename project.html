@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Project | Tonto Creatives</title>
+
+    <meta
+        name="description"
+        content="Project case study by Tonto Creatives."
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <style>
+
+        /* =========================================================
+           PROJECT PAGE
+           ========================================================= */
+
+        .project-page {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 7rem;
+        }
+
+        .project-back {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            margin-bottom: 3.5rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: .9rem;
+            font-weight: 600;
+            transition:
+                color .25s ease,
+                transform .25s ease;
+        }
+
+        .project-back:hover {
+            color: var(--accent);
+            transform: translateX(-3px);
+        }
+
+        /* =========================================================
+           PROJECT HEADER
+           ========================================================= */
+
+        .project-header {
+            max-width: 900px;
+            margin: 0 auto 3.5rem;
+            text-align: center;
+        }
+
+        .project-category {
+            display: inline-block;
+            margin-bottom: 1.25rem;
+            color: var(--accent);
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        .project-title {
+            margin: 0 0 1.25rem;
+            font-size: clamp(2.7rem, 7vw, 5.5rem);
+            line-height: .98;
+            letter-spacing: -.045em;
+        }
+
+        .project-description {
+            max-width: 720px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: clamp(1rem, 2vw, 1.18rem);
+            line-height: 1.8;
+        }
+
+        /* =========================================================
+           COVER
+           ========================================================= */
+
+        .project-cover-wrap {
+            width: 100%;
+            margin-bottom: 4rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .project-cover {
+            display: block;
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 760px;
+            object-fit: contain;
+            border-radius: 20px;
+            background: rgba(255,255,255,.025);
+            box-shadow: 0 25px 70px rgba(0,0,0,.28);
+            border: 1px solid var(--border-color);
+        }
+
+        @media (min-width: 900px) {
+
+            .project-cover {
+                max-width: 1050px;
+            }
+
+        }
+
+        /* =========================================================
+           PROJECT META
+           ========================================================= */
+
+        .project-meta {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            margin-bottom: 6rem;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .project-meta-item {
+            padding: 1.6rem 1.4rem;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .project-meta-item:last-child {
+            border-right: none;
+        }
+
+        .project-meta-item span {
+            display: block;
+            margin-bottom: .55rem;
+            color: var(--text-secondary);
+            font-size: .68rem;
+            font-weight: 800;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        .project-meta-item strong {
+            display: block;
+            color: var(--text-primary);
+            font-size: .9rem;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        /* =========================================================
+           PROJECT STORY
+           ========================================================= */
+
+        .project-story {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        .project-section {
+            margin-bottom: 5rem;
+        }
+
+        .project-section-heading {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .project-section-number {
+            color: var(--accent);
+            font-size: .75rem;
+            font-weight: 800;
+            letter-spacing: .12em;
+            flex-shrink: 0;
+        }
+
+        .project-section h2 {
+            margin: 0;
+            font-size: clamp(1.65rem, 3vw, 2.25rem);
+            line-height: 1.15;
+            letter-spacing: -.025em;
+        }
+
+        .project-section p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: clamp(1rem, 1.6vw, 1.08rem);
+            line-height: 1.9;
+        }
+
+        /* =========================================================
+           PROJECT GALLERY
+           ========================================================= */
+
+        .project-gallery-section {
+            max-width: 1050px;
+            margin: 7rem auto 0;
+        }
+
+        .project-gallery-header {
+            margin-bottom: 2rem;
+        }
+
+        .project-gallery-header h2 {
+            margin: 0 0 .6rem;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            letter-spacing: -.03em;
+        }
+
+        .project-gallery-header p {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: .95rem;
+        }
+
+        .project-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .project-gallery img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            background: rgba(255,255,255,.025);
+            transition:
+                transform .3s ease,
+                box-shadow .3s ease;
+        }
+
+        .project-gallery img:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 18px 45px rgba(0,0,0,.25);
+        }
+
+        /* =========================================================
+           RELATED ARTICLES
+           ========================================================= */
+
+        .project-related {
+            max-width: 1050px;
+            margin: 7rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .project-related-header {
+            margin-bottom: 2rem;
+        }
+
+        .project-related-label {
+            display: block;
+            margin-bottom: .7rem;
+            color: var(--accent);
+            font-size: .72rem;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+
+        .project-related-header h2 {
+            margin: 0 0 .65rem;
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            line-height: 1.1;
+            letter-spacing: -.03em;
+        }
+
+        .project-related-header p {
+            max-width: 680px;
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: .95rem;
+            line-height: 1.7;
+        }
+
+        .project-related-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+
+        .project-related-card {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            background: rgba(255,255,255,.02);
+            transition:
+                transform .3s ease,
+                border-color .3s ease,
+                box-shadow .3s ease;
+        }
+
+        .project-related-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255,255,255,.16);
+            box-shadow: 0 18px 45px rgba(0,0,0,.2);
+        }
+
+        .project-related-image-wrap {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: rgba(255,255,255,.025);
+        }
+
+        .project-related-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s ease;
+        }
+
+        .project-related-card:hover .project-related-image {
+            transform: scale(1.025);
+        }
+
+        .project-related-no-image {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: .8rem;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+
+        .project-related-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 1.4rem 1.4rem 1.5rem;
+        }
+
+        .project-related-category {
+            margin-bottom: .65rem;
+            color: var(--accent);
+            font-size: .68rem;
+            font-weight: 800;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .project-related-title {
+            margin: 0 0 .7rem;
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            line-height: 1.3;
+            letter-spacing: -.02em;
+        }
+
+        .project-related-excerpt {
+            margin: 0 0 1.15rem;
+            color: var(--text-secondary);
+            font-size: .9rem;
+            line-height: 1.7;
+        }
+
+        .project-related-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .75rem;
+            margin-top: auto;
+            color: var(--text-secondary);
+            font-size: .72rem;
+            font-weight: 600;
+        }
+
+        .project-related-link {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            margin-top: 1.2rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: .82rem;
+            font-weight: 700;
+            transition:
+                color .25s ease,
+                gap .25s ease;
+        }
+
+        .project-related-link:hover {
+            color: var(--accent);
+            gap: .65rem;
+        }
+
+        /* =========================================================
+           BOTTOM NAV
+           ========================================================= */
+
+        .project-bottom-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            max-width: 1050px;
+            margin: 6rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .project-bottom-nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: .9rem;
+            font-weight: 600;
+            transition: color .25s ease;
+        }
+
+        .project-bottom-nav a:hover {
+            color: var(--accent);
+        }
+
+        /* =========================================================
+           LOADING / ERROR
+           ========================================================= */
+
+        .project-loading {
+            min-height: 45vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: .95rem;
+        }
+
+        .project-error {
+            max-width: 600px;
+            margin: 5rem auto 8rem;
+            padding: 3rem 2rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            background: rgba(255,255,255,.02);
+        }
+
+        .project-error h2 {
+            margin-top: 0;
+            margin-bottom: .75rem;
+        }
+
+        .project-error p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .project-error a {
+            display: inline-block;
+            margin-top: 1rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* =========================================================
+           TABLET
+           ========================================================= */
+
+        @media (max-width: 850px) {
+
+            .project-page {
+                padding-top: 2rem;
+            }
+
+            .project-meta {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project-meta-item:nth-child(2) {
+                border-right: none;
+            }
+
+            .project-meta-item:nth-child(-n+2) {
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .project-story {
+                max-width: 760px;
+            }
+
+        }
+
+        /* =========================================================
+           MOBILE
+           ========================================================= */
+
+        @media (max-width: 650px) {
+
+            .project-page {
+                padding: 1.5rem 1rem 5rem;
+            }
+
+            .project-back {
+                margin-bottom: 2.5rem;
+            }
+
+            .project-header {
+                margin-bottom: 2.5rem;
+                text-align: left;
+            }
+
+            .project-description {
+                margin: 0;
+            }
+
+            .project-cover-wrap {
+                margin-bottom: 2.5rem;
+            }
+
+            .project-cover {
+                width: 100%;
+                max-height: none;
+                border-radius: 14px;
+            }
+
+            .project-meta {
+                grid-template-columns: 1fr;
+                margin-bottom: 4.5rem;
+            }
+
+            .project-meta-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .project-meta-item:last-child {
+                border-bottom: none;
+            }
+
+            .project-section {
+                margin-bottom: 4rem;
+            }
+
+            .project-section-heading {
+                gap: .7rem;
+                margin-bottom: 1rem;
+            }
+
+            .project-section p {
+                line-height: 1.8;
+            }
+
+            .project-gallery-section {
+                margin-top: 5rem;
+            }
+
+            .project-gallery {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .project-gallery img {
+                border-radius: 12px;
+            }
+
+            .project-related {
+                margin-top: 5rem;
+                padding-top: 1.5rem;
+            }
+
+            .project-related-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .project-related-content {
+                padding: 1.2rem;
+            }
+
+            .project-related-title {
+                font-size: 1.1rem;
+            }
+
+            .project-bottom-nav {
+                flex-direction: column;
+                align-items: flex-start;
+                margin-top: 4rem;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a
+            href="index.html"
+            class="logo"
+        >
+            TONTO <span>Creatives</span>
+        </a>
+
+        <nav class="main-nav">
+
+            <a href="index.html#work">
+                Work
+            </a>
+
+            <a href="index.html#services">
+                What I Do
+            </a>
+
+            <a href="index.html#articles">
+                Articles
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="index.html#contact">
+                Contact
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main class="project-page">
+
+        <a
+            href="index.html#work"
+            class="project-back"
+        >
+            ← Back to selected work
+        </a>
+
+        <div
+            id="project-loading"
+            class="project-loading"
+        >
+            Loading project...
+        </div>
+
+        <div
+            id="project-error"
+            class="project-error"
+            style="display:none;"
+        >
+
+            <h2>
+                Project not found
+            </h2>
+
+            <p>
+                The project you're looking for could not be found.
+            </p>
+
+            <a href="index.html#work">
+                Return to projects
+            </a>
+
+        </div>
+
+        <article
+            id="project-content"
+            style="display:none;"
+        >
+
+            <header class="project-header">
+
+                <span
+                    id="project-category"
+                    class="project-category"
+                ></span>
+
+                <h1
+                    id="project-title"
+                    class="project-title"
+                ></h1>
+
+                <p
+                    id="project-description"
+                    class="project-description"
+                ></p>
+
+            </header>
+
+            <div class="project-cover-wrap">
+
+                <img
+                    id="project-cover"
+                    class="project-cover"
+                    src=""
+                    alt=""
+                >
+
+            </div>
+
+            <section class="project-meta">
+
+                <div class="project-meta-item">
+
+                    <span>
+                        Client
+                    </span>
+
+                    <strong id="project-client">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="project-meta-item">
+
+                    <span>
+                        Date
+                    </span>
+
+                    <strong id="project-date">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="project-meta-item">
+
+                    <span>
+                        Services
+                    </span>
+
+                    <strong id="project-services">
+                        —
+                    </strong>
+
+                </div>
+
+                <div class="project-meta-item">
+
+                    <span>
+                        Tools
+                    </span>
+
+                    <strong id="project-tools">
+                        —
+                    </strong>
+
+                </div>
+
+            </section>
+
+            <div class="project-story">
+
+                <section
+                    id="challenge-section"
+                    class="project-section"
+                >
+
+                    <div class="project-section-heading">
+
+                        <span class="project-section-number">
+                            01
+                        </span>
+
+                        <h2>
+                            The Challenge
+                        </h2>
+
+                    </div>
+
+                    <p id="project-challenge"></p>
+
+                </section>
+
+                <section
+                    id="solution-section"
+                    class="project-section"
+                >
+
+                    <div class="project-section-heading">
+
+                        <span class="project-section-number">
+                            02
+                        </span>
+
+                        <h2>
+                            The Solution
+                        </h2>
+
+                    </div>
+
+                    <p id="project-solution"></p>
+
+                </section>
+
+                <section
+                    id="results-section"
+                    class="project-section"
+                >
+
+                    <div class="project-section-heading">
+
+                        <span class="project-section-number">
+                            03
+                        </span>
+
+                        <h2>
+                            Results
+                        </h2>
+
+                    </div>
+
+                    <p id="project-results"></p>
+
+                </section>
+
+            </div>
+
+            <section class="project-gallery-section">
+
+                <div class="project-gallery-header">
+
+                    <h2>
+                        Project Gallery
+                    </h2>
+
+                    <p>
+                        A closer look at the work and visual details.
+                    </p>
+
+                </div>
+
+                <div
+                    id="project-gallery"
+                    class="project-gallery"
+                ></div>
+
+            </section>
+
+            <!-- =====================================================
+                 RELATED ARTICLES
+                 ===================================================== -->
+
+            <section
+                id="project-related"
+                class="project-related"
+                style="display:none;"
+            >
+
+                <div class="project-related-header">
+
+                    <span class="project-related-label">
+                        Related Reading
+                    </span>
+
+                    <h2>
+                        Articles connected to this project
+                    </h2>
+
+                    <p>
+                        Explore articles that provide more context,
+                        thinking, or insight behind this work.
+                    </p>
+
+                </div>
+
+                <div
+                    id="project-related-grid"
+                    class="project-related-grid"
+                ></div>
+
+            </section>
+
+            <div class="project-bottom-nav">
+
+                <a href="index.html#work">
+                    ← Back to selected work
+                </a>
+
+                <a href="index.html#contact">
+                    Start a project →
+                </a>
+
+            </div>
+
+        </article>
+
+    </main>
+
+    <footer class="site-footer">
+
+        <div>
+
+            <a
+                href="index.html"
+                class="logo"
+            >
+                TONTO <span>Creatives</span>
+            </a>
+
+            <p>
+                Design · Technology · Education
+            </p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="index.html#work">
+                Work
+            </a>
+
+            <a href="index.html#articles">
+                Articles
+            </a>
+
+            <a href="about.html">
+                About
+            </a>
+
+            <a href="index.html#contact">
+                Contact
+            </a>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 Tonto Creatives. All Rights Reserved.
+            </p>
+
+            <p>
+                Built by Tony Mutahi
+            </p>
+
+        </div>
+
+    </footer>
+
+    <script src="project.js"></script>
+
+</body>
+
+</html>

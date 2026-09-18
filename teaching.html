@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Teaching & Training | Tonto Creatives</title>
+
+    <meta
+        name="description"
+        content="Practical ICT, digital skills, web development, Microsoft Office and graphic design training by Tonto Creatives.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================================================
+           TONTO CREATIVES — TEACHING HUB
+           Page-specific styles only
+           ========================================================= */
+
+        .teaching-hero {
+            padding: 150px 0 90px;
+        }
+
+        .teaching-hero-inner {
+            max-width: 850px;
+        }
+
+        .teaching-hero h1 {
+            margin: 15px 0 20px;
+        }
+
+        .teaching-hero p {
+            max-width: 700px;
+        }
+
+        .teaching-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 45px;
+            flex-wrap: wrap;
+        }
+
+        .teaching-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .teaching-filter {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: transparent;
+            color: inherit;
+            padding: 9px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            font: inherit;
+        }
+
+        .teaching-filter:hover,
+        .teaching-filter.active {
+            background: currentColor;
+            color: #09090b;
+        }
+
+        .teaching-count {
+            opacity: 0.65;
+            font-size: 0.9rem;
+        }
+
+        .teaching-hub-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .teaching-hub-card {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.025);
+            border-radius: 18px;
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .teaching-hub-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .teaching-hub-image {
+            width: 100%;
+            aspect-ratio: 16 / 8;
+            overflow: hidden;
+            background: #111;
+        }
+
+        .teaching-hub-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .teaching-hub-content {
+            padding: 28px;
+        }
+
+        .teaching-hub-category {
+            display: inline-block;
+            margin-bottom: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+
+        .teaching-hub-content h2 {
+            margin: 0 0 12px;
+            font-size: clamp(1.4rem, 3vw, 2rem);
+        }
+
+        .teaching-hub-content p {
+            margin: 0 0 20px;
+            line-height: 1.7;
+            opacity: 0.75;
+        }
+
+        .teaching-hub-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .teaching-meta-item {
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            font-size: 0.75rem;
+            opacity: 0.8;
+        }
+
+        .teaching-topics {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .teaching-topic {
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        .teaching-topic::before {
+            content: "•";
+            margin-right: 6px;
+        }
+
+        .teaching-hub-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .teaching-empty,
+        .teaching-error,
+        .teaching-loading {
+            padding: 60px 20px;
+            text-align: center;
+            opacity: 0.7;
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 760px) {
+
+            .teaching-hero {
+                padding: 120px 0 65px;
+            }
+
+            .teaching-hub-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .teaching-hub-content {
+                padding: 22px;
+            }
+
+            .teaching-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================================
+         HEADER
+         ========================================================= -->
+
+    <header class="site-header">
+
+        <div class="container">
+
+            <a href="index.html" class="logo">
+                TONTO <span>Creatives</span>
+            </a>
+
+            <nav class="main-nav">
+
+                <a href="index.html#work">
+                    Work
+                </a>
+
+                <a href="index.html#services">
+                    What I Do
+                </a>
+
+                <a href="teaching.html" class="active">
+                    Teaching
+                </a>
+
+                <a href="index.html#articles">
+                    Articles
+                </a>
+
+                <a href="index.html#about">
+                    About
+                </a>
+
+                <a href="index.html#contact">
+                    Contact
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         HERO
+         ========================================================= -->
+
+    <main>
+
+        <section class="teaching-hero">
+
+            <div class="container">
+
+                <div class="teaching-hero-inner">
+
+                    <p class="section-label">
+                        TEACHING & TRAINING
+                    </p>
+
+                    <h1>
+                        Practical Skills.<br>
+                        Not Just Theory.
+                    </h1>
+
+                    <p>
+                        Practical training and learning resources
+                        built around the skills people actually use
+                        in school, work, business and everyday digital life.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================================
+             TEACHING AREAS
+             ===================================================== -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="teaching-toolbar">
+
+                    <div
+                        id="teaching-filters"
+                        class="teaching-filters">
+
+                        <button
+                            class="teaching-filter active"
+                            data-filter="all">
+                            All
+                        </button>
+
+                    </div>
+
+                    <span
+                        id="teaching-count"
+                        class="teaching-count">
+                        Loading teaching areas...
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="teaching-hub-grid"
+                    class="teaching-hub-grid">
+
+                    <div class="teaching-loading">
+
+                        <p>
+                            Loading teaching areas...
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <p>
+                © Tonto Creatives
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="teaching.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Teaching Area | Tonto Creatives</title>
+
+    <meta
+        name="description"
+        content="Practical learning resources and training from Tonto Creatives.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================================================
+           TONTO CREATIVES — TEACHING AREA
+           Page-specific styles
+           ========================================================= */
+
+        .teaching-area-hero {
+            padding: 145px 0 75px;
+        }
+
+        .teaching-area-hero-inner {
+            max-width: 900px;
+        }
+
+        .teaching-area-category {
+            display: inline-block;
+            margin-bottom: 14px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+
+        .teaching-area-hero h1 {
+            margin: 0 0 20px;
+            max-width: 850px;
+        }
+
+        .teaching-area-intro {
+            max-width: 760px;
+            font-size: 1.08rem;
+            line-height: 1.8;
+            opacity: 0.75;
+        }
+
+        .teaching-area-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+
+        .teaching-area-meta span {
+            display: inline-flex;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .teaching-area-cover {
+            margin-top: 50px;
+            width: 100%;
+            max-width: 1100px;
+            aspect-ratio: 16 / 7;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #111;
+        }
+
+        .teaching-area-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .teaching-area-content {
+            padding: 70px 0;
+        }
+
+        .teaching-area-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 70px;
+            align-items: start;
+        }
+
+        .teaching-area-main {
+            min-width: 0;
+        }
+
+        .teaching-area-main h2 {
+            margin: 0 0 22px;
+        }
+
+        .teaching-area-description {
+            line-height: 1.85;
+            opacity: 0.82;
+        }
+
+        .teaching-area-description p {
+            margin: 0 0 20px;
+        }
+
+        .teaching-area-topics {
+            margin-top: 55px;
+        }
+
+        .teaching-area-topics h2 {
+            margin-bottom: 25px;
+        }
+
+        .topic-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .topic-item {
+            padding: 16px 18px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .teaching-area-sidebar {
+            position: sticky;
+            top: 110px;
+        }
+
+        .teaching-sidebar-card {
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.025);
+        }
+
+        .teaching-sidebar-card + .teaching-sidebar-card {
+            margin-top: 18px;
+        }
+
+        .teaching-sidebar-card h3 {
+            margin: 0 0 16px;
+        }
+
+        .teaching-sidebar-card p {
+            line-height: 1.7;
+            opacity: 0.7;
+        }
+
+        .teaching-back-link {
+            display: inline-flex;
+            margin-bottom: 30px;
+            text-decoration: none;
+            opacity: 0.7;
+        }
+
+        .teaching-back-link:hover {
+            opacity: 1;
+        }
+
+        .teaching-resources-placeholder {
+            margin-top: 65px;
+            padding: 45px 30px;
+            border: 1px dashed rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .teaching-resources-placeholder h2 {
+            margin-bottom: 12px;
+        }
+
+        .teaching-resources-placeholder p {
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.7;
+            opacity: 0.65;
+        }
+
+        .teaching-loading,
+        .teaching-error,
+        .teaching-not-found {
+            padding: 150px 20px;
+            text-align: center;
+        }
+
+        .teaching-loading p,
+        .teaching-error p,
+        .teaching-not-found p {
+            opacity: 0.7;
+        }
+
+        @media (max-width: 850px) {
+
+            .teaching-area-layout {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .teaching-area-sidebar {
+                position: static;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .teaching-area-hero {
+                padding: 120px 0 55px;
+            }
+
+            .teaching-area-cover {
+                aspect-ratio: 16 / 9;
+                border-radius: 14px;
+            }
+
+            .teaching-area-content {
+                padding: 50px 0;
+            }
+
+            .topic-list {
+                grid-template-columns: 1fr;
+            }
+
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================================================
+         HEADER
+         ========================================================= -->
+
+    <header class="site-header">
+
+        <div class="container">
+
+            <a href="index.html" class="logo">
+                TONTO <span>Creatives</span>
+            </a>
+
+            <nav class="main-nav">
+
+                <a href="index.html#work">
+                    Work
+                </a>
+
+                <a href="index.html#services">
+                    What I Do
+                </a>
+
+                <a href="teaching.html" class="active">
+                    Teaching
+                </a>
+
+                <a href="index.html#articles">
+                    Articles
+                </a>
+
+                <a href="index.html#about">
+                    About
+                </a>
+
+                <a href="index.html#contact">
+                    Contact
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================================
+         LOADING STATE
+         ========================================================= -->
+
+    <main id="teaching-area-page">
+
+        <section class="teaching-loading">
+
+            <div class="container">
+
+                <p>
+                    Loading teaching area...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <p>
+                © Tonto Creatives
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="teaching-area.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Learning Resource | Tonto Creatives</title>
+
+    <meta
+        name="description"
+        content="Learning resource by Tonto Creatives."
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <style>
+
+        /* =====================================================
+           RESOURCE PAGE
+           ===================================================== */
+
+        .resource-page {
+            min-height: 60vh;
+        }
+
+
+        /* =====================================================
+           HERO
+           ===================================================== */
+
+        .resource-hero {
+            padding: 120px 0 70px;
+        }
+
+        .resource-hero-inner {
+            max-width: 900px;
+        }
+
+
+        .resource-back-link {
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+
+        .resource-type {
+            display: inline-block;
+            margin-bottom: 18px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+
+        .resource-hero h1 {
+            margin-bottom: 20px;
+        }
+
+
+        .resource-intro {
+            max-width: 760px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           META
+           ===================================================== */
+
+        .resource-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+
+        .resource-meta span {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+        }
+
+
+        /* =====================================================
+           COVER
+           ===================================================== */
+
+        .resource-cover {
+            margin-top: 45px;
+            overflow: hidden;
+            border-radius: 18px;
+        }
+
+
+        .resource-cover img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+
+        /* =====================================================
+           MAIN CONTENT
+           ===================================================== */
+
+        .resource-content {
+            padding: 70px 0 100px;
+        }
+
+
+        .resource-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 300px;
+            gap: 60px;
+            align-items: start;
+        }
+
+
+        .resource-main {
+            min-width: 0;
+        }
+
+
+        .resource-description {
+            line-height: 1.8;
+        }
+
+
+        .resource-description h2 {
+            margin-top: 45px;
+            margin-bottom: 18px;
+        }
+
+
+        .resource-description h3 {
+            margin-top: 35px;
+            margin-bottom: 15px;
+        }
+
+
+        .resource-description p {
+            margin-bottom: 20px;
+        }
+
+
+        .resource-description blockquote {
+            margin: 30px 0;
+            padding-left: 20px;
+            border-left: 3px solid currentColor;
+        }
+
+
+        /* =====================================================
+           TOPICS
+           ===================================================== */
+
+        .resource-topics {
+            margin-top: 50px;
+        }
+
+
+        .resource-topic-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+
+        .resource-topic-list span {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+        }
+
+
+        /* =====================================================
+           SIDEBAR
+           ===================================================== */
+
+        .resource-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+
+        .resource-sidebar-card {
+            padding: 22px;
+            border-radius: 16px;
+        }
+
+
+        .resource-sidebar-card h3 {
+            margin-bottom: 10px;
+        }
+
+
+        .resource-sidebar-card p {
+            margin: 0;
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+           RESOURCE ACTIONS
+           ===================================================== */
+
+        .resource-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+
+        .resource-action {
+            display: block;
+            padding: 13px 16px;
+            text-align: center;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           RESOURCE STATUS
+           ===================================================== */
+
+        .resource-loading,
+        .resource-error,
+        .resource-not-found {
+            padding: 150px 0;
+            text-align: center;
+        }
+
+
+        .resource-loading p,
+        .resource-error p,
+        .resource-not-found p {
+            max-width: 600px;
+            margin: 15px auto;
+            line-height: 1.7;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+           ===================================================== */
+
+        @media (max-width: 800px) {
+
+            .resource-hero {
+                padding: 90px 0 50px;
+            }
+
+
+            .resource-content {
+                padding: 50px 0 80px;
+            }
+
+
+            .resource-layout {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+
+            .resource-sidebar {
+                order: 2;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .resource-hero {
+                padding-top: 75px;
+            }
+
+
+            .resource-meta {
+                gap: 8px;
+            }
+
+
+            .resource-cover {
+                margin-top: 30px;
+                border-radius: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+         ===================================================== -->
+
+    <header>
+
+        <nav>
+
+            <a href="index.html#work">
+                Work
+            </a>
+
+            <a href="index.html#services">
+                What I Do
+            </a>
+
+            <a href="teaching.html">
+                Teaching
+            </a>
+
+            <a href="index.html#articles">
+                Articles
+            </a>
+
+            <a href="index.html#about">
+                About
+            </a>
+
+            <a href="index.html#contact">
+                Contact
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+         PAGE
+         ===================================================== -->
+
+    <main
+        id="resource-page"
+        class="resource-page">
+
+        <section class="resource-loading">
+
+            <div class="container">
+
+                <p>
+                    Loading resource...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer>
+
+        <div class="container">
+
+            <p>
+                © Tonto Creatives
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+
+    <script src="resource.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sanity Connection Test | Tonto Creatives</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #09090b;
+            color: #ffffff;
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .intro {
+            color: #a1a1aa;
+            margin-bottom: 25px;
+        }
+
+        .status {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            background: #18181b;
+            border: 1px solid #27272a;
+        }
+
+        .status.success {
+            border-color: #22c55e;
+            color: #bbf7d0;
+        }
+
+        .status.error {
+            border-color: #ef4444;
+            color: #fecaca;
+        }
+
+        .status.waiting {
+            color: #fde68a;
+        }
+
+        .article {
+            padding: 28px;
+            border-radius: 16px;
+            background: #18181b;
+            border: 1px solid #27272a;
+            margin-top: 20px;
+        }
+
+        .article h2 {
+            margin-top: 0;
+            font-size: 28px;
+            line-height: 1.2;
+        }
+
+        .article p {
+            color: #d4d4d8;
+        }
+
+        .meta {
+            display: grid;
+            gap: 10px;
+            margin: 25px 0;
+            padding: 18px;
+            background: #09090b;
+            border-radius: 12px;
+        }
+
+        .meta strong {
+            color: #ffffff;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 11px;
+            background: #27272a;
+            border-radius: 20px;
+            margin: 4px 4px 4px 0;
+            font-size: 13px;
+            color: #e4e4e7;
+        }
+
+        .empty {
+            color: #a1a1aa;
+            padding: 20px 0;
+        }
+
+        .error-details {
+            margin-top: 12px;
+            padding: 12px;
+            background: #09090b;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 13px;
+            color: #fca5a5;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Tonto Creatives × Sanity</h1>
+
+    <p class="intro">
+        Testing the connection between the Tonto Creatives website
+        and the Sanity CMS.
+    </p>
+
+    <div id="status" class="status waiting">
+        Connecting to Sanity...
+    </div>
+
+    <div id="article"></div>
+
+    <script>
+
+        // =========================================================
+        // SANITY PROJECT SETTINGS
+        // =========================================================
+
+        const projectId = '6mgp6u1k';
+        const dataset = 'production';
+
+
+        // =========================================================
+        // GROQ QUERY
+        // Only retrieve published articles.
+        // Draft documents are excluded.
+        // =========================================================
+
+        const query = encodeURIComponent(`
+            *[
+                _type == "article"
+                && !(_id in path("drafts.**"))
+            ]
+            | order(publishedAt desc)[0] {
+                _id,
+                title,
+                slug,
+                excerpt,
+                category,
+                author,
+                readingTime,
+                tags,
+                publishedAt,
+                featured
+            }
+        `);
+
+
+        // =========================================================
+        // SANITY CDN API
+        // =========================================================
+
+        const url =
+            `https://${projectId}.apicdn.sanity.io/v2025-01-01/data/query/${dataset}?query=${query}`;
+
+
+        // =========================================================
+        // LOAD ARTICLE
+        // =========================================================
+
+        async function loadSanityArticle() {
+
+            const status = document.getElementById('status');
+            const article = document.getElementById('article');
+
+            try {
+
+                console.log('Connecting to Sanity...');
+                console.log('Project:', projectId);
+                console.log('Dataset:', dataset);
+                console.log('API:', url);
+
+
+                const response = await fetch(url);
+
+
+                // -------------------------------------------------
+                // CHECK HTTP RESPONSE
+                // -------------------------------------------------
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        `HTTP error: ${response.status} ${response.statusText}`
+                    );
+
+                }
+
+
+                // -------------------------------------------------
+                // CONVERT RESPONSE TO JSON
+                // -------------------------------------------------
+
+                const data = await response.json();
+
+                console.log('Sanity response:', data);
+
+
+                // -------------------------------------------------
+                // GET ARTICLE
+                // -------------------------------------------------
+
+                const item = data.result;
+
+
+                // -------------------------------------------------
+                // NO PUBLISHED ARTICLE
+                // -------------------------------------------------
+
+                if (!item) {
+
+                    status.className = 'status waiting';
+
+                    status.textContent =
+                        'Connected to Sanity, but no published article was found.';
+
+                    article.innerHTML = `
+                        <div class="article">
+                            <h2>No published article found</h2>
+
+                            <p class="empty">
+                                The connection to Sanity is working,
+                                but your article may still be a draft.
+                            </p>
+
+                            <p class="empty">
+                                Publish the article in Sanity Studio
+                                and refresh this page.
+                            </p>
+                        </div>
+                    `;
+
+                    return;
+                }
+
+
+                // -------------------------------------------------
+                // CONNECTION SUCCESS
+                // -------------------------------------------------
+
+                status.className = 'status success';
+
+                status.textContent =
+                    'Connected successfully to Sanity.';
+
+
+                // -------------------------------------------------
+                // TAGS
+                // -------------------------------------------------
+
+                const tags = item.tags || [];
+
+
+                const tagsHTML = tags.length
+                    ? tags.map(tag => `
+                        <span class="tag">
+                            ${escapeHTML(tag)}
+                        </span>
+                    `).join('')
+                    : '<span class="empty">No tags</span>';
+
+
+                // -------------------------------------------------
+                // FORMAT DATE
+                // -------------------------------------------------
+
+                let formattedDate = 'Not specified';
+
+                if (item.publishedAt) {
+
+                    formattedDate = new Date(
+                        item.publishedAt
+                    ).toLocaleDateString(
+                        'en-KE',
+                        {
+                            year: 'numeric',
+                            month: 'long',
+                            day: 'numeric'
+                        }
+                    );
+
+                }
+
+
+                // -------------------------------------------------
+                // DISPLAY ARTICLE
+                // -------------------------------------------------
+
+                article.innerHTML = `
+
+                    <div class="article">
+
+                        <h2>
+                            ${escapeHTML(
+                                item.title || 'Untitled Article'
+                            )}
+                        </h2>
+
+
+                        <p>
+                            ${escapeHTML(
+                                item.excerpt ||
+                                'No excerpt available.'
+                            )}
+                        </p>
+
+
+                        <div class="meta">
+
+                            <div>
+                                <strong>Category:</strong>
+                                ${escapeHTML(
+                                    item.category ||
+                                    'Not specified'
+                                )}
+                            </div>
+
+
+                            <div>
+                                <strong>Author:</strong>
+                                ${escapeHTML(
+                                    item.author ||
+                                    'Not specified'
+                                )}
+                            </div>
+
+
+                            <div>
+                                <strong>Reading time:</strong>
+                                ${
+                                    item.readingTime
+                                    ? escapeHTML(
+                                        String(item.readingTime)
+                                      ) + ' minutes'
+                                    : 'Not specified'
+                                }
+                            </div>
+
+
+                            <div>
+                                <strong>Published:</strong>
+                                ${formattedDate}
+                            </div>
+
+
+                            <div>
+                                <strong>Slug:</strong>
+                                ${escapeHTML(
+                                    item.slug?.current ||
+                                    'Not specified'
+                                )}
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>Tags:</strong>
+
+                            <div>
+                                ${tagsHTML}
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+
+            } catch (error) {
+
+                // -------------------------------------------------
+                // CONNECTION ERROR
+                // -------------------------------------------------
+
+                console.error(
+                    'Sanity connection error:',
+                    error
+                );
+
+
+                status.className = 'status error';
+
+                status.innerHTML = `
+                    <strong>Connection failed.</strong>
+
+                    <div class="error-details">
+                        ${escapeHTML(
+                            error.message ||
+                            String(error)
+                        )}
+                    </div>
+                `;
+
+
+                article.innerHTML = `
+
+                    <div class="article">
+
+                        <h2>
+                            Sanity connection failed
+                        </h2>
+
+                        <p class="empty">
+                            The test page could not retrieve
+                            data from Sanity.
+                        </p>
+
+                        <p class="empty">
+                            Open the browser console with
+                            <strong>F12 → Console</strong>
+                            if we need to inspect the network error.
+                        </p>
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+
+        // =========================================================
+        // BASIC HTML ESCAPING
+        // Prevents CMS content from being inserted as raw HTML.
+        // =========================================================
+
+        function escapeHTML(value) {
+
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+
+        }
+
+
+        // =========================================================
+        // START
+        // =========================================================
+
+        loadSanityArticle();
+
+    </script>
+
+</body>
+</html>
