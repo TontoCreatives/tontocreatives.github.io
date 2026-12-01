@@ -30,6 +30,79 @@ const page =
    HTML ESCAPE
    ========================================================= */
 
+/* =========================================================
+   VIDEO EMBED
+   Turns a YouTube or Vimeo link into a safe player address.
+   Anything else is ignored (no player is shown).
+========================================================= */
+
+function videoEmbedUrl(url) {
+
+    try {
+
+        const link =
+            new URL(String(url || "").trim());
+
+        const host =
+            link.hostname.replace(/^www\./, "");
+
+        let id = "";
+
+        if (host === "youtu.be") {
+
+            id = link.pathname.slice(1);
+
+        } else if (
+            host === "youtube.com" ||
+            host === "m.youtube.com"
+        ) {
+
+            if (link.pathname === "/watch") {
+
+                id = link.searchParams.get("v") || "";
+
+            } else if (
+                link.pathname.startsWith("/embed/") ||
+                link.pathname.startsWith("/shorts/") ||
+                link.pathname.startsWith("/live/")
+            ) {
+
+                id = link.pathname.split("/")[2] || "";
+
+            }
+
+        }
+
+        if (/^[\w-]{6,15}$/.test(id)) {
+
+            return `https://www.youtube-nocookie.com/embed/${id}`;
+
+        }
+
+        if (host === "vimeo.com") {
+
+            const match =
+                link.pathname.match(/\/(\d+)/);
+
+            if (match) {
+
+                return `https://player.vimeo.com/video/${match[1]}`;
+
+            }
+
+        }
+
+    } catch (error) {
+
+        /* not a valid link */
+
+    }
+
+    return "";
+
+}
+
+
 function escapeHTML(value) {
 
     if (value === null || value === undefined) {
@@ -346,6 +419,10 @@ function renderResource(resource) {
         "";
 
 
+    const videoEmbed =
+        videoEmbedUrl(videoUrl);
+
+
     document.title =
         resource.seoTitle ||
         `${title} | Tonto Creatives`;
@@ -538,6 +615,22 @@ function renderResource(resource) {
                     <div class="resource-main">
 
 
+                        ${
+                            videoEmbed
+                                ? `
+                                    <div class="video-frame">
+                                        <iframe
+                                            src="${escapeHTML(videoEmbed)}"
+                                            title="${escapeHTML(title)}"
+                                            loading="lazy"
+                                            allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
+                                            allowfullscreen
+                                            referrerpolicy="strict-origin-when-cross-origin">
+                                        </iframe>
+                                    </div>
+                                `
+                                : ""
+                        }
                         <section>
 
                             <h2>
