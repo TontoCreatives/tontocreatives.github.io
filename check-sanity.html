@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanity Check | Tonto Creatives</title>
+<style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 40px 20px 80px; background: #0a0b0e; color: #f2f1ed;
+           font-family: Inter, Arial, sans-serif; line-height: 1.6; }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: 1.9rem; margin: 0 0 6px; }
+    .sub { color: #858993; margin: 0 0 30px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; margin-bottom: 10px;
+            border-radius: 16px; background: #121419; }
+    .dot { flex: none; width: 12px; height: 12px; margin-top: 7px; border-radius: 50%; background: #858993; }
+    .ok .dot { background: #34d399; } .bad .dot { background: #f87171; } .warn .dot { background: #fbbf24; }
+    .step > div > b { display: block; }
+    .step span { color: #c4c6cc; font-size: .92rem; }
+    code { background: #1c1f27; padding: 2px 7px; border-radius: 6px; color: #d7a36a; word-break: break-all; }
+    .verdict { margin-top: 26px; padding: 22px; border-radius: 20px; background: #16203a; }
+    .verdict h2 { margin: 0 0 8px; font-size: 1.15rem; }
+    .verdict p { margin: 6px 0; color: #dfe3ee; }
+    .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 12px; }
+    .p { background: #1c1f27; border-radius: 14px; padding: 8px; font-size: .78rem; }
+    .p img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 10px; background: #0a0b0e; display: block; }
+    .p small { display: block; margin-top: 6px; color: #c4c6cc; }
+    .p .tag { color: #34d399; } .p .tag.x { color: #f87171; }
+    button { margin-top: 10px; padding: 9px 16px; border: 0; border-radius: 999px; background: #5b8cff; color: #fff; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+    <h1>Sanity connection check</h1>
+    <p class="sub">Open this page the same way you open your site (Live Server or your live address). It tells you exactly what is wrong.</p>
+    <div id="steps"></div>
+    <div id="verdict"></div>
+</main>
+
+<script>
+const PROJECT_ID = "6mgp6u1k";
+const DATASET = "production";
+const API = `https://${PROJECT_ID}.api.sanity.io/v2025-05-01/data/query/${DATASET}`;
+const QUERY = `*[_type == "project"]{_id, title, "slug": slug.current, "image": coverImage.asset->url, featured, published}`;
+
+const stepsEl = document.getElementById("steps");
+const verdictEl = document.getElementById("verdict");
+
+function step(kind, title, text) {
+    const d = document.createElement("div");
+    d.className = "step " + kind;
+    d.innerHTML = `<div class="dot"></div><div><b>${title}</b><span>${text}</span></div>`;
+    stepsEl.appendChild(d);
+}
+function verdict(title, lines) {
+    verdictEl.innerHTML = `<div class="verdict"><h2>${title}</h2>${lines.map(l => `<p>${l}</p>`).join("")}</div>`;
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+async function run() {
+    const origin = location.origin;
+
+    // 1. How is the page opened?
+    if (location.protocol === "file:") {
+        step("bad", "1. How this page was opened", "You opened the file directly from the folder (address starts with <code>file://</code>). Browsers block Sanity requests this way.");
+        verdict("Open it through Live Server",
+            ["In VS Code, right-click <code>index.html</code> and choose <b>Open with Live Server</b>. Do the same for this page.",
+             "Do not double-click the file in Windows Explorer."]);
+        return;
+    }
+    step("ok", "1. Your site address", `This page is running from <code>${esc(origin)}</code>`);
+
+    // 2. Ask Sanity
+    let data;
+    try {
+        const res = await fetch(`${API}?query=${encodeURIComponent(QUERY)}`);
+        if (!res.ok) {
+            step("bad", "2. Asking Sanity for projects", `Sanity answered with an error: <code>HTTP ${res.status}</code>.`);
+            verdict("Sanity refused the request", [`Error code ${res.status}. Check that the project ID <code>${PROJECT_ID}</code> and dataset <code>${DATASET}</code> are correct, and that the dataset is public.`]);
+            return;
+        }
+        data = await res.json();
+        step("ok", "2. Asking Sanity for projects", "Sanity answered. Your site address is allowed to read the content.");
+    } catch (err) {
+        step("bad", "2. Asking Sanity for projects", `The request was blocked before it reached the page: <code>${esc(err.message)}</code>`);
+        verdict("Most likely: your address is not allowed in Sanity (CORS)", [
+            "1. Go to <b>sanity.io/manage</b> and open your <b>Tonto Creatives</b> project.",
+            "2. Open <b>API</b>, then <b>CORS origins</b>, then <b>Add CORS origin</b>.",
+            `3. Add exactly this address: <code>${esc(origin)}</code> (leave <i>Allow credentials</i> off).`,
+            "4. Add your other addresses too: <code>https://tontocreatives.github.io</code>, <code>http://localhost:5501</code> and <code>http://127.0.0.1:5501</code>.",
+            "5. Refresh this page. If it is still blocked, check that you are online."
+        ]);
+        return;
+    }
+
+    const all = data.result || [];
+    const live = all.filter(p => p.slug && (p.published === undefined || p.published === null || p.published === true));
+
+    // 3. Published projects
+    if (all.length === 0) {
+        step("bad", "3. Published projects", "Sanity returned <b>0 projects</b>. Nothing is published yet, or the content is still in Draft.");
+        verdict("Publish your projects in Sanity", ["Open each project in Studio and click the green <b>Publish</b> button. An orange <b>Draft</b> badge means unpublished edits."]);
+        return;
+    }
+    step(live.length ? "ok" : "warn", "3. Published projects", `Sanity returned <b>${all.length}</b> project(s); <b>${live.length}</b> can be shown on the site.`);
+
+    const missingSlug = all.filter(p => !p.slug);
+    if (missingSlug.length) {
+        step("warn", "Projects with no slug", missingSlug.map(p => esc(p.title || p._id)).join(", ") + ". Click <b>Generate</b> next to the Slug field in Sanity, then publish.");
+    }
+
+    // 4. Images
+    const grid = document.createElement("div");
+    grid.className = "projects";
+    let broken = 0, done = 0;
+    all.forEach(p => {
+        const el = document.createElement("div");
+        el.className = "p";
+        el.innerHTML = `<img alt=""><small><b>${esc(p.title || "Untitled")}</b></small><small class="status">checking image…</small>`;
+        grid.appendChild(el);
+        const img = el.querySelector("img");
+        const status = el.querySelector(".status");
+        if (!p.image) { broken++; done++; status.className = "status tag x"; status.textContent = "no cover image set"; finish(); return; }
+        img.onload = () => { done++; status.className = "status tag"; status.textContent = "image OK"; finish(); };
+        img.onerror = () => { broken++; done++; status.className = "status tag x"; status.textContent = "image failed to load"; finish(); };
+        img.src = p.image + "?w=300&auto=format";
+    });
+    const box = document.createElement("div");
+    box.className = "step";
+    box.innerHTML = `<div class="dot"></div><div style="width:100%"><b>4. Project images</b></div>`;
+    box.lastChild.appendChild(grid);
+    stepsEl.appendChild(box);
+
+    function finish() {
+        if (done < all.length) return;
+        box.className = "step " + (broken ? "bad" : "ok");
+        if (broken) {
+            verdict("Some projects have no working image",
+                ["Open each flagged project in Sanity, upload the <b>Cover Image</b>, and click <b>Publish</b>."]);
+        } else {
+            verdict("Everything is connected", [
+                "Sanity, your address and every project image are working from this page.",
+                "If your site still shows nothing, the site is serving old files: copy the new files into your folder, hard refresh with <b>Ctrl + F5</b>, then push to GitHub and wait 1–2 minutes."
+            ]);
+        }
+    }
+}
+run();
+</script>
+</body>
+</html>

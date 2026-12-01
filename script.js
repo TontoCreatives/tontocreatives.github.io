@@ -23,11 +23,91 @@ const SANITY_API_URL =
 ========================================================= */
 
 /*
-   Change ONLY this value when you want to feature
-   a different project on the homepage.
+   HOW THE HOMEPAGE "FEATURED PROJECT" IS CHOSEN
+   1. In Sanity, switch ON "Featured Project" on a project
+      and publish it. The newest featured project is shown.
+   2. If none is switched on, the newest project is shown.
+
+   OPTIONAL OVERRIDE: type a project slug between the quotes
+   to force one specific project. Leave "" to let Sanity decide.
 */
 
-const FEATURED_PROJECT_SLUG = "beyond-the-ruins";
+const FEATURED_PROJECT_SLUG = "";
+
+
+/* =========================================================
+   IMAGE HELPERS
+========================================================= */
+
+/*
+   Sanity serves resized, modern-format images when you add
+   parameters to the URL. Smaller files = faster pages.
+*/
+
+function sanityImage(url, width = 900) {
+
+    if (!url || typeof url !== "string") {
+        return "";
+    }
+
+    if (!url.includes("cdn.sanity.io")) {
+        return url;
+    }
+
+    const joiner =
+        url.includes("?") ? "&" : "?";
+
+    return `${url}${joiner}w=${width}&auto=format&q=80`;
+
+}
+
+
+/*
+   If ANY image fails to load, swap in a clean branded
+   placeholder instead of the browser's broken-image icon.
+*/
+
+const IMAGE_PLACEHOLDER =
+    "data:image/svg+xml;utf8," +
+    encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+            <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#16203a"/>
+                    <stop offset="1" stop-color="#2a1f17"/>
+                </linearGradient>
+            </defs>
+            <rect width="800" height="1000" fill="url(#g)"/>
+            <text x="400" y="510" text-anchor="middle"
+                  font-family="Georgia, serif" font-size="54"
+                  fill="#d7a36a" opacity=".85">Tonto Creatives</text>
+        </svg>`
+    );
+
+document.addEventListener(
+    "error",
+    event => {
+
+        const element = event.target;
+
+        if (
+            element &&
+            element.tagName === "IMG" &&
+            !element.dataset.failed &&
+            element.getAttribute("src") !== ""
+        ) {
+
+            element.dataset.failed = "1";
+
+            element.classList.add("img-failed");
+
+            element.src = IMAGE_PLACEHOLDER;
+
+        }
+
+    },
+    true
+);
 
 
 /* =========================================================
@@ -398,6 +478,19 @@ async function loadProjectsFromSanity() {
         );
 
 
+        const featuredSection =
+            document.getElementById(
+                "featured-project"
+            );
+
+        if (featuredSection) {
+
+            featuredSection.style.display =
+                "none";
+
+        }
+
+
         portfolioGrid.innerHTML = `
             <div class="portfolio-error">
 
@@ -406,11 +499,59 @@ async function loadProjectsFromSanity() {
                 </p>
 
                 <p>
-                    Please refresh the page and try again.
+                    Please check your connection and try again.
                 </p>
+
+                <p class="portfolio-error-detail">
+                    ${escapeHTML(
+                        (error && error.message) ||
+                        String(error)
+                    )}
+                    ·
+                    ${escapeHTML(location.origin)}
+                </p>
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="retry-projects">
+
+                    Try again
+
+                </button>
 
             </div>
         `;
+
+
+        const retryButton =
+            document.getElementById(
+                "retry-projects"
+            );
+
+        if (retryButton) {
+
+            retryButton.addEventListener(
+                "click",
+                () => {
+
+                    if (featuredSection) {
+
+                        featuredSection.style.display =
+                            "";
+
+                        featuredSection.classList.add(
+                            "is-loading"
+                        );
+
+                    }
+
+                    loadProjectsFromSanity();
+
+                }
+            );
+
+        }
 
     }
 
@@ -580,8 +721,7 @@ function renderTeachingAreas() {
 
 
                 const image =
-                    area.image ||
-                    "";
+                    sanityImage(area.image, 900);
 
 
                 const slug =
@@ -1156,7 +1296,7 @@ function renderPortfolio(filter = "all") {
 
     portfolioGrid.innerHTML =
         projects
-            .map(project => {
+            .map((project, index) => {
 
                 const title =
                     project.title ||
@@ -1175,8 +1315,8 @@ function renderPortfolio(filter = "all") {
 
 
                 const image =
-                    project.image ||
-                    "images/portfolio/placeholder.jpg";
+                    sanityImage(project.image, 900) ||
+                    IMAGE_PLACEHOLDER;
 
 
                 const slug =
@@ -1184,59 +1324,77 @@ function renderPortfolio(filter = "all") {
                     "";
 
 
+                const number =
+                    String(index + 1).padStart(2, "0");
+
+                const year =
+                    project.date
+                        ? new Date(project.date).getFullYear()
+                        : "";
+
+                const meta =
+                    [category, year]
+                        .filter(Boolean)
+                        .join(" · ");
+
+                const href =
+                    slug
+                        ? `project.html?slug=${encodeURIComponent(slug)}`
+                        : "";
+
+                const openTag =
+                    href
+                        ? `<a class="portfolio-link" href="${href}" aria-label="View ${escapeHTML(title)}">`
+                        : `<div class="portfolio-link is-disabled">`;
+
+                const closeTag =
+                    href ? `</a>` : `</div>`;
+
                 return `
                     <article class="portfolio-card">
 
-                        <div class="portfolio-image">
+                        ${openTag}
 
-                            <img
-                                src="${escapeHTML(image)}"
-                                alt="${escapeHTML(title)}"
-                                loading="lazy"
-                                decoding="async">
+                            <div class="portfolio-image">
 
-                        </div>
+                                <img
+                                    src="${escapeHTML(image)}"
+                                    alt="${escapeHTML(title)}"
+                                    loading="lazy"
+                                    decoding="async">
 
+                                <span class="portfolio-view">
+                                    ${href ? "View case study" : "Coming soon"}
+                                    <i aria-hidden="true">↗</i>
+                                </span>
 
-                        <div class="portfolio-info">
+                            </div>
 
-                            <p class="portfolio-category">
-                                ${escapeHTML(category)}
-                            </p>
+                            <div class="portfolio-info">
 
+                                <span class="portfolio-number">
+                                    ${number}
+                                </span>
 
-                            <h3>
-                                ${escapeHTML(title)}
-                            </h3>
+                                <div class="portfolio-text">
 
+                                    <h3>
+                                        ${escapeHTML(title)}
+                                    </h3>
 
-                            <p class="portfolio-description">
-                                ${escapeHTML(description)}
-                            </p>
+                                    <p class="portfolio-category">
+                                        ${escapeHTML(meta)}
+                                    </p>
 
+                                    <p class="portfolio-description">
+                                        ${escapeHTML(description)}
+                                    </p>
 
-                            ${
-                                slug
-                                    ? `
-                                        <a
-                                            href="project.html?slug=${encodeURIComponent(slug)}"
-                                            class="project-link">
+                                </div>
 
-                                            View Project →
+                            </div>
 
-                                        </a>
-                                    `
-                                    : `
-                                        <span
-                                            class="project-link disabled">
-
-                                            Project unavailable
-
-                                        </span>
-                                    `
-                            }
-
-                        </div>
+                        ${closeTag}
 
                     </article>
                 `;
@@ -1264,21 +1422,30 @@ function renderFeaturedProject() {
     }
 
 
+    /*
+       Priority:
+       1. the manual slug override (if set and found)
+       2. newest project with "Featured Project" switched on
+       3. newest project
+    */
+
     const project =
+        (
+            FEATURED_PROJECT_SLUG &&
+            portfolioData.find(
+                item =>
+                    item.slug ===
+                    FEATURED_PROJECT_SLUG
+            )
+        ) ||
         portfolioData.find(
             item =>
-                item.slug ===
-                FEATURED_PROJECT_SLUG
-        );
+                item.featured === true
+        ) ||
+        portfolioData[0];
 
 
     if (!project) {
-
-        console.warn(
-            "Featured project was not found:",
-            FEATURED_PROJECT_SLUG
-        );
-
 
         section.style.display =
             "none";
@@ -1287,6 +1454,11 @@ function renderFeaturedProject() {
         return;
 
     }
+
+
+    section.classList.remove(
+        "is-loading"
+    );
 
 
     const image =
@@ -1321,8 +1493,55 @@ function renderFeaturedProject() {
 
     if (image) {
 
+        /*
+           Match the frame to the poster's own proportions so a
+           poster is never cropped, whatever shape it is.
+        */
+
+        const frame =
+            image.parentElement;
+
+        image.onload = () => {
+
+            if (
+                image.naturalWidth &&
+                image.naturalHeight &&
+                frame
+            ) {
+
+                const ratio =
+                    Math.min(
+                        Math.max(
+                            image.naturalWidth /
+                            image.naturalHeight,
+                            0.6
+                        ),
+                        1.7
+                    );
+
+                frame.style.aspectRatio =
+                    String(ratio);
+
+            }
+
+        };
+
+
         image.src =
-            project.image || "";
+            sanityImage(project.image, 1400) ||
+            IMAGE_PLACEHOLDER;
+
+
+        /* small blurred copy tints the whole panel */
+
+        if (project.image) {
+
+            section.style.setProperty(
+                "--poster",
+                `url("${sanityImage(project.image, 240)}")`
+            );
+
+        }
 
         image.alt =
             project.title ||

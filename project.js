@@ -1,38 +1,75 @@
 document.addEventListener("DOMContentLoaded", async () => {
 
-    const loading = document.getElementById("project-loading");
-    const content = document.getElementById("project-content");
-    const error = document.getElementById("project-error");
+    // ============================================================
+    // DOM ELEMENTS
+    // ============================================================
 
-    const params = new URLSearchParams(window.location.search);
-    const slug = params.get("slug");
+    const loading =
+        document.getElementById("project-loading");
+
+    const content =
+        document.getElementById("project-content");
+
+    const error =
+        document.getElementById("project-error");
+
+
+    // ============================================================
+    // SANITY CONFIG
+    // ============================================================
+
+    const SANITY_PROJECT_ID =
+        "6mgp6u1k";
+
+    const SANITY_DATASET =
+        "production";
+
+    const SANITY_API_VERSION =
+        "v2025-05-01";
+
+    const SANITY_API_URL =
+        `https://${SANITY_PROJECT_ID}.api.sanity.io/${SANITY_API_VERSION}/data/query/${SANITY_DATASET}`;
+
+
+    // ============================================================
+    // GET PROJECT SLUG
+    // ============================================================
+
+    const params =
+        new URLSearchParams(window.location.search);
+
+    const slug =
+        params.get("slug");
+
+    console.log(
+        "Loading project with slug:",
+        slug
+    );
+
+
+    // ============================================================
+    // CHECK SLUG
+    // ============================================================
 
     if (!slug) {
-        loading.style.display = "none";
-        error.style.display = "block";
+
+        showError(
+            "No project was specified."
+        );
+
         return;
     }
 
-    /*
-    =========================================================
-    SANITY SETTINGS
-    =========================================================
-    */
 
-    const SANITY_PROJECT_ID = "6mgp6u1k";
-    const SANITY_DATASET = "production";
-    const SANITY_API_VERSION = "v2025-05-01";
-
-    /*
-    =========================================================
-    SANITY QUERY
-    =========================================================
-    */
+    // ============================================================
+    // SANITY QUERY
+    // ============================================================
 
     const query = `
         *[
             _type == "project" &&
-            slug.current == $slug
+            slug.current == $slug &&
+            !(_id in path("drafts.**"))
         ][0]{
 
             _id,
@@ -64,7 +101,9 @@ document.addEventListener("DOMContentLoaded", async () => {
             results,
 
             "gallery": gallery[]{
-                "url": asset->url
+                "url": image.asset->url,
+                "alt": alt,
+                "caption": caption
             },
 
             projectVideo,
@@ -81,20 +120,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
             "seoImageUrl": seoImage.asset->url,
 
-            /*
-            =================================================
-            RELATED ARTICLES
-            =================================================
-
-            Articles automatically appear here when their
-            relatedProjects field references this project.
-
-            An article is considered published when:
-            - it is not a draft
-            - it has a publishedAt date
-            =================================================
-            */
-
             "relatedArticles": *[
                 _type == "article" &&
                 !(_id in path("drafts.**")) &&
@@ -103,6 +128,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             ]
             | order(publishedAt desc)
             {
+
                 _id,
 
                 title,
@@ -118,760 +144,1692 @@ document.addEventListener("DOMContentLoaded", async () => {
                 readingTime,
 
                 "image": featuredImage.asset->url
-            }
 
+            }
         }
     `;
 
+
+    // ============================================================
+    // LOAD PROJECT
+    // ============================================================
+
     try {
 
-        /*
-        =====================================================
-        BUILD SANITY API URL
-        =====================================================
-        */
-
-        const apiUrl =
-            `https://${SANITY_PROJECT_ID}.api.sanity.io/${SANITY_API_VERSION}/data/query/${SANITY_DATASET}` +
-            `?query=${encodeURIComponent(query)}` +
-            `&$slug=${encodeURIComponent(JSON.stringify(slug))}`;
+        console.log(
+            "Sending project request to Sanity..."
+        );
 
 
-        /*
-        =====================================================
-        FETCH PROJECT
-        =====================================================
-        */
+        const response =
+            await fetch(
+                SANITY_API_URL,
+                {
+                    method: "POST",
 
-        const response = await fetch(apiUrl);
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        query: query,
+
+                        params: {
+                            slug: slug
+                        }
+                    })
+                }
+            );
+
+
+        console.log(
+            "Sanity response status:",
+            response.status
+        );
+
 
         if (!response.ok) {
 
-            throw new Error(
-                `Sanity request failed: ${response.status}`
+            let details = "";
+
+            try {
+
+                details =
+                    await response.text();
+
+            } catch (readError) {
+
+                details =
+                    "Unable to read Sanity error response.";
+            }
+
+
+            console.error(
+                "Sanity API error:",
+                details
             );
 
+
+            throw new Error(
+                `Sanity request failed: HTTP ${response.status}`
+            );
         }
 
-        const data = await response.json();
 
-        const project = data.result;
+        const data =
+            await response.json();
 
 
-        /*
-        =====================================================
-        PROJECT NOT FOUND
-        =====================================================
-        */
+        console.log(
+            "Sanity project response:",
+            data
+        );
+
+
+        const project =
+            data.result;
+
+
+        // ========================================================
+        // PROJECT NOT FOUND
+        // ========================================================
 
         if (!project) {
 
-            loading.style.display = "none";
-            error.style.display = "block";
+            showError(
+                `We couldn't find a published project with the slug "${slug}".`
+            );
 
             return;
-
         }
 
 
-        /*
-        =====================================================
-        PAGE TITLE
-        =====================================================
-        */
+        // ========================================================
+        // DEBUG INFORMATION
+        // ========================================================
+
+        console.log(
+            "Project loaded successfully:",
+            project
+        );
+
+        console.log(
+            "Cover image URL:",
+            project.coverImageUrl
+        );
+
+        console.log(
+            "Gallery:",
+            project.gallery
+        );
+
+
+        // ========================================================
+        // RENDER PROJECT
+        // ========================================================
+
+        renderProject(project);
+
+
+    } catch (err) {
+
+        console.error(
+            "Unable to load project from Sanity:",
+            err
+        );
+
+
+        showError(
+            "We couldn't load this project right now. Please try again."
+        );
+    }
+
+
+    // ============================================================
+    // SHOW ERROR
+    // ============================================================
+
+    function showError(message) {
+
+        if (loading) {
+
+            loading.style.display =
+                "none";
+        }
+
+
+        if (content) {
+
+            content.style.display =
+                "none";
+        }
+
+
+        if (error) {
+
+            error.style.display =
+                "block";
+
+
+            const paragraph =
+                error.querySelector("p");
+
+
+            if (paragraph) {
+
+                paragraph.textContent =
+                    message;
+
+            } else {
+
+                error.innerHTML = `
+
+                    <h2>
+                        Project unavailable
+                    </h2>
+
+                    <p>
+                        ${escapeHtml(message)}
+                    </p>
+
+                    <a href="index.html#work">
+                        Return to projects
+                    </a>
+
+                `;
+            }
+        }
+    }
+
+
+    // ============================================================
+    // RENDER PROJECT
+    // ============================================================
+
+    function renderProject(project) {
+
+        // --------------------------------------------------------
+        // SHOW CONTENT
+        // --------------------------------------------------------
+
+        if (loading) {
+
+            loading.style.display =
+                "none";
+        }
+
+
+        if (error) {
+
+            error.style.display =
+                "none";
+        }
+
+
+        if (content) {
+
+            content.style.display =
+                "block";
+        }
+
+
+        // --------------------------------------------------------
+        // PAGE TITLE
+        // --------------------------------------------------------
 
         document.title =
-            `${project.title} | Tonto Creatives`;
+            `${project.title || "Project"} | Tonto Creatives`;
 
 
-        /*
-        =====================================================
-        BASIC PROJECT INFORMATION
-        =====================================================
-        */
+        // --------------------------------------------------------
+        // SEO
+        // --------------------------------------------------------
 
-        document.getElementById(
-            "project-category"
-        ).textContent =
-            formatProjectType(project.projectType);
-
-
-        document.getElementById(
-            "project-title"
-        ).textContent =
-            project.title;
+        updateMetaDescription(
+            project.seoDescription ||
+            project.shortDescription ||
+            ""
+        );
 
 
-        document.getElementById(
-            "project-description"
-        ).textContent =
-            project.shortDescription || "";
+        updateMetaImage(
+            project.seoImageUrl ||
+            project.coverImageUrl ||
+            ""
+        );
 
 
-        /*
-        =====================================================
-        COVER IMAGE
-        =====================================================
-        */
+        // --------------------------------------------------------
+        // CATEGORY
+        // --------------------------------------------------------
 
-        const cover =
-            document.getElementById("project-cover");
+        setText(
+            "project-category",
+            formatProjectType(
+                project.projectType
+            )
+        );
 
 
-        if (project.coverImageUrl) {
+        // --------------------------------------------------------
+        // TITLE
+        // --------------------------------------------------------
 
-            cover.src =
-                project.coverImageUrl;
+        setText(
+            "project-title",
+            project.title || ""
+        );
 
-            cover.alt =
-                project.title;
 
+        // --------------------------------------------------------
+        // DESCRIPTION
+        // --------------------------------------------------------
+
+        setText(
+            "project-description",
+            project.shortDescription || ""
+        );
+
+
+        // --------------------------------------------------------
+        // COVER IMAGE
+        // --------------------------------------------------------
+
+        renderCoverImage(
+            project.coverImageUrl,
+            project.title
+        );
+
+
+        // --------------------------------------------------------
+        // META
+        // --------------------------------------------------------
+
+        setText(
+            "project-client",
+            project.client || "—"
+        );
+
+
+        setText(
+            "project-date",
+            formatDate(project.date)
+        );
+
+
+        renderList(
+            "project-services",
+            project.services
+        );
+
+
+        renderList(
+            "project-tools",
+            project.tools
+        );
+
+
+        // --------------------------------------------------------
+        // PROJECT STORY
+        // --------------------------------------------------------
+
+        renderRichText(
+            "project-challenge",
+            project.challenge
+        );
+
+
+        renderRichText(
+            "project-process",
+            project.process
+        );
+
+
+        renderRichText(
+            "project-solution",
+            project.solution
+        );
+
+
+        renderRichText(
+            "project-results",
+            project.results
+        );
+
+
+        // --------------------------------------------------------
+        // GALLERY
+        // --------------------------------------------------------
+
+        renderGallery(
+            project.gallery
+        );
+
+
+        // --------------------------------------------------------
+        // VIDEO
+        // --------------------------------------------------------
+
+        renderVideo(
+            project.projectVideo
+        );
+
+
+        // --------------------------------------------------------
+        // PROJECT URL
+        // --------------------------------------------------------
+
+        renderProjectLink(
+            project.projectUrl
+        );
+
+
+        // --------------------------------------------------------
+        // TAGS
+        // --------------------------------------------------------
+
+        renderTags(
+            project.tags
+        );
+
+
+        // --------------------------------------------------------
+        // RELATED ARTICLES
+        // --------------------------------------------------------
+
+        renderRelatedArticles(
+            project.relatedArticles
+        );
+    }
+
+
+    // ============================================================
+    // COVER IMAGE
+    // ============================================================
+
+    function renderCoverImage(
+        imageUrl,
+        title
+    ) {
+
+        const image =
+            document.getElementById(
+                "project-cover"
+            );
+
+
+        if (!image) {
+
+            console.warn(
+                "Project cover image element not found."
+            );
+
+            return;
         }
 
 
-        /*
-        =====================================================
-        PROJECT META
-        =====================================================
-        */
+        if (!imageUrl) {
 
-        document.getElementById(
-            "project-client"
-        ).textContent =
-            project.client || "—";
-
-
-        document.getElementById(
-            "project-date"
-        ).textContent =
-            formatDate(project.date);
-
-
-        document.getElementById(
-            "project-services"
-        ).textContent =
-            Array.isArray(project.services)
-                ? project.services.join(", ")
-                : project.services || "—";
-
-
-        document.getElementById(
-            "project-tools"
-        ).textContent =
-            Array.isArray(project.tools)
-                ? project.tools.join(", ")
-                : project.tools || "—";
-
-
-        /*
-        =====================================================
-        CHALLENGE
-        =====================================================
-        */
-
-        const challengeSection =
-            document.getElementById(
-                "challenge-section"
+            console.warn(
+                "No cover image URL returned by Sanity."
             );
 
-        const challenge =
-            document.getElementById(
-                "project-challenge"
-            );
 
-        if (project.challenge) {
-
-            challenge.textContent =
-                project.challenge;
-
-        } else {
-
-            challengeSection.style.display =
+            image.style.display =
                 "none";
 
+
+            return;
         }
 
 
-        /*
-        =====================================================
-        SOLUTION
-        =====================================================
-        */
+        image.src =
+            imageUrl;
 
-        const solutionSection =
-            document.getElementById(
-                "solution-section"
+
+        image.alt =
+            title
+                ? `${title} project`
+                : "Project cover";
+
+
+        image.loading =
+            "eager";
+
+
+        image.decoding =
+            "async";
+
+
+        image.style.display =
+            "block";
+
+
+        image.onload = () => {
+
+            console.log(
+                "Project cover image loaded successfully."
             );
+        };
 
-        const solution =
-            document.getElementById(
-                "project-solution"
+
+        image.onerror = () => {
+
+            console.error(
+                "Project cover image failed to load:",
+                imageUrl
             );
+        };
+    }
 
-        if (project.solution) {
 
-            solution.textContent =
-                project.solution;
+    // ============================================================
+    // SIMPLE TEXT
+    // ============================================================
 
-        } else {
+    function setText(
+        id,
+        value
+    ) {
 
-            solutionSection.style.display =
-                "none";
+        const element =
+            document.getElementById(id);
 
+
+        if (!element) {
+            return;
         }
 
 
-        /*
-        =====================================================
-        RESULTS
-        =====================================================
-        */
+        element.textContent =
+            value || "";
+    }
 
-        const resultsSection =
-            document.getElementById(
-                "results-section"
-            );
 
-        const results =
-            document.getElementById(
-                "project-results"
-            );
+    // ============================================================
+    // SPLIT COMMA-SEPARATED ITEMS
+    // Lets Sanity entries like "Poster Design, Typography" become
+    // separate items, while still working with one-item-per-entry.
+    // ============================================================
 
-        if (project.results) {
+    function splitItems(items) {
 
-            results.textContent =
-                project.results;
+        if (!Array.isArray(items)) {
+            return [];
+        }
 
-        } else {
+        return items
+            .flatMap(item =>
+                typeof item === "string"
+                    ? item.split(",")
+                    : []
+            )
+            .map(item => item.trim())
+            .filter(Boolean);
+    }
 
-            resultsSection.style.display =
-                "none";
 
+    // ============================================================
+    // LIST RENDERER
+    // ============================================================
+
+    function renderList(
+        id,
+        items
+    ) {
+
+        const element =
+            document.getElementById(id);
+
+
+        if (!element) {
+            return;
         }
 
 
-        /*
-        =====================================================
-        GALLERY
-        =====================================================
-        */
+        element.innerHTML =
+            "";
 
-        const gallery =
+
+        items =
+            splitItems(items);
+
+
+        if (items.length === 0) {
+
+            element.textContent =
+                "—";
+
+            return;
+        }
+
+
+        element.textContent =
+            items.join(", ");
+    }
+
+
+    // ============================================================
+    // RICH TEXT
+    // ============================================================
+
+    function renderRichText(
+        id,
+        value
+    ) {
+
+        const element =
+            document.getElementById(id);
+
+
+        if (!element) {
+            return;
+        }
+
+
+        element.innerHTML =
+            "";
+
+
+        if (!value) {
+
+            element.textContent =
+                "No information provided yet.";
+
+            return;
+        }
+
+
+        // --------------------------------------------------------
+        // Array / Portable Text
+        // --------------------------------------------------------
+
+        if (Array.isArray(value)) {
+
+            value.forEach(
+                block => {
+
+                    // Plain string
+                    if (
+                        typeof block ===
+                        "string"
+                    ) {
+
+                        const paragraph =
+                            document.createElement(
+                                "p"
+                            );
+
+
+                        paragraph.textContent =
+                            block;
+
+
+                        element.appendChild(
+                            paragraph
+                        );
+
+
+                        return;
+                    }
+
+
+                    // Portable Text block
+                    if (
+                        block &&
+                        block._type ===
+                            "block" &&
+                        Array.isArray(
+                            block.children
+                        )
+                    ) {
+
+                        const paragraph =
+                            document.createElement(
+                                "p"
+                            );
+
+
+                        block.children.forEach(
+                            child => {
+
+                                if (
+                                    !child ||
+                                    !child.text
+                                ) {
+                                    return;
+                                }
+
+
+                                const span =
+                                    document.createElement(
+                                        "span"
+                                    );
+
+
+                                span.textContent =
+                                    child.text;
+
+
+                                paragraph.appendChild(
+                                    span
+                                );
+                            }
+                        );
+
+
+                        if (
+                            paragraph.textContent.trim()
+                        ) {
+
+                            element.appendChild(
+                                paragraph
+                            );
+                        }
+                    }
+                }
+            );
+
+
+            return;
+        }
+
+
+        // --------------------------------------------------------
+        // Plain text
+        // --------------------------------------------------------
+
+        const paragraphs =
+            String(value)
+                .split(/\n+/)
+                .map(
+                    text =>
+                        text.trim()
+                )
+                .filter(Boolean);
+
+
+        paragraphs.forEach(
+            text => {
+
+                const paragraph =
+                    document.createElement(
+                        "p"
+                    );
+
+
+                paragraph.textContent =
+                    text;
+
+
+                element.appendChild(
+                    paragraph
+                );
+            }
+        );
+    }
+
+
+    // ============================================================
+    // GALLERY
+    // ============================================================
+
+    function renderGallery(
+        gallery
+    ) {
+
+        const grid =
             document.getElementById(
                 "project-gallery"
             );
 
 
-        gallery.innerHTML = "";
+        if (!grid) {
 
-
-        if (
-            Array.isArray(project.gallery) &&
-            project.gallery.length > 0
-        ) {
-
-            project.gallery.forEach(
-                (image, index) => {
-
-                    if (!image.url) {
-                        return;
-                    }
-
-                    const img =
-                        document.createElement("img");
-
-                    img.src =
-                        image.url;
-
-                    img.alt =
-                        `${project.title} — image ${index + 1}`;
-
-                    img.loading =
-                        "lazy";
-
-                    img.decoding =
-                        "async";
-
-                    gallery.appendChild(img);
-
-                }
+            console.warn(
+                "Project gallery element not found."
             );
 
-        }
-
-
-        /*
-        =====================================================
-        RELATED ARTICLES
-        =====================================================
-        */
-
-        renderRelatedArticles(
-            project.relatedArticles
-        );
-
-
-        /*
-        =====================================================
-        OPTIONAL PROJECT LINK
-        =====================================================
-        */
-
-        if (project.projectUrl) {
-
-            console.log(
-                "Project URL:",
-                project.projectUrl
-            );
-
-        }
-
-
-        /*
-        =====================================================
-        SHOW PROJECT
-        =====================================================
-        */
-
-        loading.style.display = "none";
-
-        content.style.display = "block";
-
-
-    } catch (errorMessage) {
-
-        console.error(
-            "Unable to load project from Sanity:",
-            errorMessage
-        );
-
-        loading.style.display = "none";
-
-        error.style.display = "block";
-
-    }
-
-});
-
-
-/*
-=========================================================
-RELATED ARTICLES RENDERER
-=========================================================
-*/
-
-function renderRelatedArticles(articles) {
-
-    const section =
-        document.getElementById(
-            "project-related"
-        );
-
-    const grid =
-        document.getElementById(
-            "project-related-grid"
-        );
-
-
-    if (
-        !section ||
-        !grid
-    ) {
-        return;
-    }
-
-
-    grid.innerHTML = "";
-
-
-    /*
-    =====================================================
-    HIDE SECTION WHEN THERE ARE NO ARTICLES
-    =====================================================
-    */
-
-    if (
-        !Array.isArray(articles) ||
-        articles.length === 0
-    ) {
-
-        section.style.display =
-            "none";
-
-        return;
-
-    }
-
-
-    /*
-    =====================================================
-    SHOW SECTION
-    =====================================================
-    */
-
-    section.style.display =
-        "block";
-
-
-    /*
-    =====================================================
-    BUILD ARTICLE CARDS
-    =====================================================
-    */
-
-    articles.forEach((article) => {
-
-        if (!article || !article.slug) {
             return;
         }
 
 
-        const card =
-            document.createElement("article");
-
-        card.className =
-            "project-related-card";
+        grid.innerHTML =
+            "";
 
 
-        /*
-        =================================================
-        IMAGE
-        =================================================
-        */
-
-        const imageWrap =
-            document.createElement("div");
-
-        imageWrap.className =
-            "project-related-image-wrap";
-
-
-        if (article.image) {
-
-            const image =
-                document.createElement("img");
-
-            image.className =
-                "project-related-image";
-
-            image.src =
-                article.image;
-
-            image.alt =
-                article.title || "Related article";
-
-            image.loading =
-                "lazy";
-
-            image.decoding =
-                "async";
-
-            imageWrap.appendChild(
-                image
-            );
-
-        } else {
-
-            const noImage =
-                document.createElement("div");
-
-            noImage.className =
-                "project-related-no-image";
-
-            noImage.textContent =
-                "Article";
-
-            imageWrap.appendChild(
-                noImage
-            );
-
-        }
-
-
-        /*
-        =================================================
-        CONTENT
-        =================================================
-        */
-
-        const cardContent =
-            document.createElement("div");
-
-        cardContent.className =
-            "project-related-content";
-
-
-        /*
-        =================================================
-        CATEGORY
-        =================================================
-        */
-
-        const category =
-            document.createElement("span");
-
-        category.className =
-            "project-related-category";
-
-        category.textContent =
-            formatArticleCategory(
-                article.category
-            );
-
-
-        /*
-        =================================================
-        TITLE
-        =================================================
-        */
-
-        const title =
-            document.createElement("h3");
-
-        title.className =
-            "project-related-title";
-
-        title.textContent =
-            article.title || "Untitled Article";
-
-
-        /*
-        =================================================
-        EXCERPT
-        =================================================
-        */
-
-        const excerpt =
-            document.createElement("p");
-
-        excerpt.className =
-            "project-related-excerpt";
-
-        excerpt.textContent =
-            article.excerpt ||
-            "Read the full article for more insight.";
-
-
-        /*
-        =================================================
-        META
-        =================================================
-        */
-
-        const meta =
-            document.createElement("div");
-
-        meta.className =
-            "project-related-meta";
-
-
-        if (article.publishedAt) {
-
-            const date =
-                document.createElement("span");
-
-            date.textContent =
-                formatDate(
-                    article.publishedAt
-                );
-
-            meta.appendChild(
-                date
-            );
-
-        }
-
+        // --------------------------------------------------------
+        // No gallery
+        // --------------------------------------------------------
 
         if (
-            article.readingTime &&
-            Number(article.readingTime) > 0
+            !Array.isArray(gallery) ||
+            gallery.length === 0
         ) {
 
-            const readingTime =
-                document.createElement("span");
+            grid.innerHTML = `
+                <p class="project-gallery-empty">
+                    No additional project images yet.
+                </p>
+            `;
 
-            readingTime.textContent =
-                `${article.readingTime} min read`;
-
-            meta.appendChild(
-                readingTime
-            );
-
+            return;
         }
 
 
-        /*
-        =================================================
-        ARTICLE LINK
-        =================================================
-        */
-
-        const link =
-            document.createElement("a");
-
-        link.className =
-            "project-related-link";
-
-        link.href =
-            `article.html?slug=${encodeURIComponent(
-                article.slug
-            )}`;
-
-        link.textContent =
-            "Read article →";
+        let renderedImages =
+            0;
 
 
-        /*
-        =================================================
-        ASSEMBLE CARD
-        =================================================
-        */
+        // --------------------------------------------------------
+        // Render each image
+        // --------------------------------------------------------
 
-        cardContent.appendChild(
-            category
-        );
+        gallery.forEach(
+            (image, index) => {
 
-        cardContent.appendChild(
-            title
-        );
+                if (
+                    !image ||
+                    !image.url
+                ) {
 
-        cardContent.appendChild(
-            excerpt
-        );
+                    console.warn(
+                        `Gallery item ${index + 1} has no image URL:`,
+                        image
+                    );
 
-        cardContent.appendChild(
-            meta
-        );
-
-        cardContent.appendChild(
-            link
-        );
+                    return;
+                }
 
 
-        card.appendChild(
-            imageWrap
-        );
+                // ------------------------------------------------
+                // Figure
+                // ------------------------------------------------
 
-        card.appendChild(
-            cardContent
-        );
-
-
-        grid.appendChild(
-            card
-        );
-
-    });
-
-}
+                const figure =
+                    document.createElement(
+                        "figure"
+                    );
 
 
-/*
-=========================================================
-ARTICLE CATEGORY LABEL
-=========================================================
-*/
-
-function formatArticleCategory(category) {
-
-    const labels = {
-
-        "graphic-design":
-            "GRAPHIC DESIGN",
-
-        "ict-technology":
-            "ICT & TECHNOLOGY",
-
-        "education":
-            "EDUCATION",
-
-        "hardware":
-            "HARDWARE",
-
-        "web-digital":
-            "WEB & DIGITAL",
-
-        "personal-professional":
-            "PERSONAL / PROFESSIONAL"
-
-    };
+                figure.className =
+                    "project-gallery-item";
 
 
-    return (
-        labels[category] ||
-        category ||
-        "ARTICLE"
-    );
+                // ------------------------------------------------
+                // Image
+                // ------------------------------------------------
 
-}
-
-
-/*
-=========================================================
-PROJECT TYPE LABEL
-=========================================================
-*/
-
-function formatProjectType(type) {
-
-    const labels = {
-
-        "brand-identity":
-            "BRAND IDENTITY",
-
-        "graphic-design":
-            "GRAPHIC DESIGN",
-
-        "web-development":
-            "WEB DEVELOPMENT",
-
-        "ict-technology":
-            "ICT & TECHNOLOGY",
-
-        "automation":
-            "AUTOMATION",
-
-        "photography-media":
-            "PHOTOGRAPHY & MEDIA",
-
-        "ui-ux":
-            "UI / UX",
-
-        "education":
-            "EDUCATION",
-
-        "other":
-            "OTHER"
-
-    };
-
-    return labels[type] || "PROJECT";
-
-}
+                const imageElement =
+                    document.createElement(
+                        "img"
+                    );
 
 
-/*
-=========================================================
-DATE FORMAT
-=========================================================
-*/
+                imageElement.src =
+                    image.url;
 
-function formatDate(date) {
 
-    if (!date) {
-        return "—";
-    }
+                imageElement.alt =
+                    image.alt ||
+                    `Project image ${index + 1}`;
 
-    const formatted =
-        new Date(date).toLocaleDateString(
-            "en-US",
-            {
-                year: "numeric",
-                month: "long",
-                day: "numeric"
+
+                imageElement.loading =
+                    index < 2
+                        ? "eager"
+                        : "lazy";
+
+
+                imageElement.decoding =
+                    "async";
+
+
+                // ------------------------------------------------
+                // Image debugging
+                // ------------------------------------------------
+
+                imageElement.addEventListener(
+                    "load",
+                    () => {
+
+                        console.log(
+                            `Gallery image ${index + 1} loaded successfully.`
+                        );
+                    }
+                );
+
+
+                imageElement.addEventListener(
+                    "error",
+                    () => {
+
+                        console.error(
+                            `Gallery image ${index + 1} failed to load:`,
+                            image.url
+                        );
+                    }
+                );
+
+
+                figure.appendChild(
+                    imageElement
+                );
+
+
+                // ------------------------------------------------
+                // Caption
+                // ------------------------------------------------
+
+                if (image.caption) {
+
+                    const caption =
+                        document.createElement(
+                            "figcaption"
+                        );
+
+
+                    caption.textContent =
+                        image.caption;
+
+
+                    figure.appendChild(
+                        caption
+                    );
+                }
+
+
+                // ------------------------------------------------
+                // Add to gallery
+                // ------------------------------------------------
+
+                grid.appendChild(
+                    figure
+                );
+
+
+                renderedImages++;
             }
         );
 
-    return formatted;
 
-}
+        // --------------------------------------------------------
+        // No usable images
+        // --------------------------------------------------------
+
+        if (
+            renderedImages === 0
+        ) {
+
+            grid.innerHTML = `
+                <p class="project-gallery-empty">
+                    The gallery contains images, but they could not be loaded.
+                </p>
+            `;
+
+            console.warn(
+                "Gallery data was returned, but no usable image URLs were found:",
+                gallery
+            );
+        }
+    }
+
+
+    // ============================================================
+    // VIDEO
+    // ============================================================
+
+    function renderVideo(
+        video
+    ) {
+
+        const existingVideo =
+            document.getElementById(
+                "project-video"
+            );
+
+
+        if (!existingVideo) {
+            return;
+        }
+
+
+        existingVideo.innerHTML =
+            "";
+
+
+        if (!video) {
+
+            existingVideo.style.display =
+                "none";
+
+            return;
+        }
+
+
+        let videoUrl =
+            "";
+
+
+        if (
+            typeof video ===
+            "string"
+        ) {
+
+            videoUrl =
+                video;
+
+        } else if (
+            video.url
+        ) {
+
+            videoUrl =
+                video.url;
+
+        } else if (
+            video.asset &&
+            video.asset.url
+        ) {
+
+            videoUrl =
+                video.asset.url;
+        }
+
+
+        if (!videoUrl) {
+
+            existingVideo.style.display =
+                "none";
+
+            return;
+        }
+
+
+        existingVideo.style.display =
+            "block";
+
+
+        const videoElement =
+            document.createElement(
+                "video"
+            );
+
+
+        videoElement.controls =
+            true;
+
+
+        videoElement.playsInline =
+            true;
+
+
+        videoElement.preload =
+            "metadata";
+
+
+        videoElement.src =
+            videoUrl;
+
+
+        existingVideo.appendChild(
+            videoElement
+        );
+    }
+
+
+    // ============================================================
+    // PROJECT LINK
+    // ============================================================
+
+    function renderProjectLink(
+        url
+    ) {
+
+        const container =
+            document.getElementById(
+                "project-link-container"
+            );
+
+
+        const link =
+            document.getElementById(
+                "project-link"
+            );
+
+
+        if (
+            !container ||
+            !link
+        ) {
+            return;
+        }
+
+
+        if (!url) {
+
+            container.style.display =
+                "none";
+
+            return;
+        }
+
+
+        container.style.display =
+            "block";
+
+
+        link.href =
+            url;
+
+
+        link.target =
+            "_blank";
+
+
+        link.rel =
+            "noopener noreferrer";
+    }
+
+
+    // ============================================================
+    // TAGS
+    // ============================================================
+
+    function renderTags(
+        tags
+    ) {
+
+        const container =
+            document.getElementById(
+                "project-tags"
+            );
+
+
+        if (!container) {
+            return;
+        }
+
+
+        container.innerHTML =
+            "";
+
+
+        tags =
+            splitItems(tags);
+
+
+        if (tags.length === 0) {
+            return;
+        }
+
+
+        tags.forEach(
+            tag => {
+
+                if (!tag) {
+                    return;
+                }
+
+
+                const span =
+                    document.createElement(
+                        "span"
+                    );
+
+
+                span.className =
+                    "project-tag";
+
+
+                span.textContent =
+                    tag;
+
+
+                container.appendChild(
+                    span
+                );
+            }
+        );
+    }
+
+
+    // ============================================================
+    // RELATED ARTICLES
+    // ============================================================
+
+    function renderRelatedArticles(
+        articles
+    ) {
+
+        const section =
+            document.getElementById(
+                "project-related"
+            );
+
+
+        const grid =
+            document.getElementById(
+                "project-related-grid"
+            );
+
+
+        if (
+            !section ||
+            !grid
+        ) {
+            return;
+        }
+
+
+        grid.innerHTML =
+            "";
+
+
+        if (
+            !Array.isArray(articles) ||
+            articles.length === 0
+        ) {
+
+            section.style.display =
+                "none";
+
+            return;
+        }
+
+
+        section.style.display =
+            "block";
+
+
+        articles.forEach(
+            article => {
+
+                if (!article) {
+                    return;
+                }
+
+
+                const card =
+                    document.createElement(
+                        "article"
+                    );
+
+
+                card.className =
+                    "project-related-card";
+
+
+                // ------------------------------------------------
+                // IMAGE
+                // ------------------------------------------------
+
+                const imageWrap =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                imageWrap.className =
+                    "project-related-image-wrap";
+
+
+                if (article.image) {
+
+                    const image =
+                        document.createElement(
+                            "img"
+                        );
+
+
+                    image.className =
+                        "project-related-image";
+
+
+                    image.src =
+                        article.image;
+
+
+                    image.alt =
+                        article.title ||
+                        "Article image";
+
+
+                    image.loading =
+                        "lazy";
+
+
+                    image.decoding =
+                        "async";
+
+
+                    imageWrap.appendChild(
+                        image
+                    );
+
+                } else {
+
+                    const noImage =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    noImage.className =
+                        "project-related-no-image";
+
+
+                    noImage.textContent =
+                        "Article";
+
+
+                    imageWrap.appendChild(
+                        noImage
+                    );
+                }
+
+
+                card.appendChild(
+                    imageWrap
+                );
+
+
+                // ------------------------------------------------
+                // CONTENT
+                // ------------------------------------------------
+
+                const body =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                body.className =
+                    "project-related-content";
+
+
+                // Category
+
+                if (article.category) {
+
+                    const category =
+                        document.createElement(
+                            "div"
+                        );
+
+
+                    category.className =
+                        "project-related-category";
+
+
+                    category.textContent =
+                        formatArticleCategory(
+                            article.category
+                        );
+
+
+                    body.appendChild(
+                        category
+                    );
+                }
+
+
+                // Title
+
+                const title =
+                    document.createElement(
+                        "h3"
+                    );
+
+
+                title.className =
+                    "project-related-title";
+
+
+                const titleLink =
+                    document.createElement(
+                        "a"
+                    );
+
+
+                titleLink.href =
+                    `article.html?slug=${encodeURIComponent(
+                        article.slug || ""
+                    )}`;
+
+
+                titleLink.textContent =
+                    article.title ||
+                    "Untitled article";
+
+
+                titleLink.style.color =
+                    "inherit";
+
+
+                titleLink.style.textDecoration =
+                    "none";
+
+
+                title.appendChild(
+                    titleLink
+                );
+
+
+                body.appendChild(
+                    title
+                );
+
+
+                // Excerpt
+
+                if (article.excerpt) {
+
+                    const excerpt =
+                        document.createElement(
+                            "p"
+                        );
+
+
+                    excerpt.className =
+                        "project-related-excerpt";
+
+
+                    excerpt.textContent =
+                        article.excerpt;
+
+
+                    body.appendChild(
+                        excerpt
+                    );
+                }
+
+
+                // Meta
+
+                const meta =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                meta.className =
+                    "project-related-meta";
+
+
+                const date =
+                    formatDate(
+                        article.publishedAt
+                    );
+
+
+                const readingTime =
+                    article.readingTime
+                        ? `${article.readingTime} min read`
+                        : "";
+
+
+                const metaParts =
+                    [
+                        date,
+                        readingTime
+                    ].filter(Boolean);
+
+
+                meta.textContent =
+                    metaParts.join(" • ");
+
+
+                body.appendChild(
+                    meta
+                );
+
+
+                // Read link
+
+                const readLink =
+                    document.createElement(
+                        "a"
+                    );
+
+
+                readLink.className =
+                    "project-related-link";
+
+
+                readLink.href =
+                    `article.html?slug=${encodeURIComponent(
+                        article.slug || ""
+                    )}`;
+
+
+                readLink.textContent =
+                    "Read article →";
+
+
+                body.appendChild(
+                    readLink
+                );
+
+
+                card.appendChild(
+                    body
+                );
+
+
+                grid.appendChild(
+                    card
+                );
+            }
+        );
+    }
+
+
+    // ============================================================
+    // FORMAT ARTICLE CATEGORY
+    // ============================================================
+
+    function formatArticleCategory(
+        category
+    ) {
+
+        if (!category) {
+            return "";
+        }
+
+
+        return String(category)
+            .replace(
+                /[-_]/g,
+                " "
+            )
+            .replace(
+                /\b\w/g,
+                char =>
+                    char.toUpperCase()
+            );
+    }
+
+
+    // ============================================================
+    // FORMAT PROJECT TYPE
+    // ============================================================
+
+    function formatProjectType(
+        type
+    ) {
+
+        if (!type) {
+            return "";
+        }
+
+
+        return String(type)
+            .replace(
+                /[-_]/g,
+                " "
+            )
+            .replace(
+                /\b\w/g,
+                char =>
+                    char.toUpperCase()
+            );
+    }
+
+
+    // ============================================================
+    // FORMAT DATE
+    // ============================================================
+
+    function formatDate(
+        date
+    ) {
+
+        if (!date) {
+            return "—";
+        }
+
+
+        const parsed =
+            new Date(date);
+
+
+        if (
+            Number.isNaN(
+                parsed.getTime()
+            )
+        ) {
+
+            return date;
+        }
+
+
+        return parsed.toLocaleDateString(
+            "en-GB",
+            {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }
+        );
+    }
+
+
+    // ============================================================
+    // META DESCRIPTION
+    // ============================================================
+
+    function updateMetaDescription(
+        description
+    ) {
+
+        if (!description) {
+            return;
+        }
+
+
+        let meta =
+            document.querySelector(
+                'meta[name="description"]'
+            );
+
+
+        if (!meta) {
+
+            meta =
+                document.createElement(
+                    "meta"
+                );
+
+
+            meta.name =
+                "description";
+
+
+            document.head.appendChild(
+                meta
+            );
+        }
+
+
+        meta.content =
+            description;
+    }
+
+
+    // ============================================================
+    // OPEN GRAPH IMAGE
+    // ============================================================
+
+    function updateMetaImage(
+        imageUrl
+    ) {
+
+        if (!imageUrl) {
+            return;
+        }
+
+
+        let meta =
+            document.querySelector(
+                'meta[property="og:image"]'
+            );
+
+
+        if (!meta) {
+
+            meta =
+                document.createElement(
+                    "meta"
+                );
+
+
+            meta.setAttribute(
+                "property",
+                "og:image"
+            );
+
+
+            document.head.appendChild(
+                meta
+            );
+        }
+
+
+        meta.content =
+            imageUrl;
+    }
+
+
+    // ============================================================
+    // ESCAPE HTML
+    // ============================================================
+
+    function escapeHtml(
+        value
+    ) {
+
+        return String(value)
+            .replace(
+                /&/g,
+                "&amp;"
+            )
+            .replace(
+                /</g,
+                "&lt;"
+            )
+            .replace(
+                />/g,
+                "&gt;"
+            )
+            .replace(
+                /"/g,
+                "&quot;"
+            )
+            .replace(
+                /'/g,
+                "&#039;"
+            );
+    }
+
+});

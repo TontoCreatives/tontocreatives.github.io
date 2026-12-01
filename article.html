@@ -874,18 +874,412 @@
 
     </style>
 
+    <style>
+
+        /* =========================================================
+           BRAND ALIGNMENT
+           Replaces the page's own yellow palette with the site's
+           blue + gold, and upgrades the reading experience.
+           ========================================================= */
+
+        .article-wrapper {
+            max-width: 780px;
+            padding-top: 3.5rem;
+        }
+
+        .article-back a:hover {
+            color: var(--gold);
+        }
+
+        .article-category {
+            display: inline-flex;
+
+            padding: 7px 14px;
+
+            border: 0;
+            border-radius: 999px;
+
+            background: var(--accent-soft);
+            color: var(--accent-bright);
+
+            font-family: var(--font-mono);
+            font-size: .68rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        #article-title {
+            font-size: clamp(2.4rem, 6.6vw, 4.5rem);
+            line-height: .98;
+            letter-spacing: -.032em;
+            font-weight: 460;
+        }
+
+        .article-subtitle {
+            color: var(--text-soft);
+            font-size: 1.2rem;
+            line-height: 1.65;
+        }
+
+        .article-meta {
+            padding-top: 0;
+
+            border-top: 0;
+
+            font-family: var(--font-mono);
+            font-size: .72rem;
+        }
+
+        .article-banner-img {
+            border-radius: 26px;
+
+            box-shadow: 0 40px 70px -35px rgba(0, 0, 0, .95);
+        }
+
+        .article-body {
+            font-size: 1.08rem;
+        }
+
+        .article-body p {
+            margin-bottom: 1.5em;
+
+            color: var(--text-soft);
+            line-height: 1.9;
+        }
+
+        /* the opening paragraph reads as a standfirst */
+        .article-body > p:first-of-type {
+            color: var(--text);
+            font-size: 1.28rem;
+            line-height: 1.7;
+        }
+
+        .article-body h2 {
+            margin: 2.6em 0 .7em;
+
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 3.6vw, 2.4rem);
+            font-weight: 460;
+            line-height: 1.1;
+            letter-spacing: -.022em;
+        }
+
+        .article-body h3 {
+            margin: 2em 0 .6em;
+
+            font-family: var(--font-display);
+            font-weight: 480;
+            letter-spacing: -.01em;
+        }
+
+        .article-body h3 {
+            font-size: 1.55rem;
+        }
+
+        .article-body ul,
+        .article-body ol {
+            margin: 0 0 1.6em;
+            padding-left: 1.5em;
+        }
+
+        .article-body ul {
+            list-style: disc;
+        }
+
+        .article-body ol {
+            list-style: decimal;
+        }
+
+        .article-body li {
+            margin-bottom: .6em;
+
+            color: var(--text-soft);
+            line-height: 1.8;
+        }
+
+        .article-body li::marker {
+            color: var(--gold);
+        }
+
+        .article-body a {
+            color: var(--accent-bright);
+        }
+
+        .article-body a:hover {
+            color: var(--gold);
+        }
+
+        .article-body img {
+            border-radius: 22px;
+        }
+
+        .article-body blockquote {
+            margin: 2.4em 0;
+            padding: 1.7rem 1.9rem 1.8rem;
+
+            border: 0;
+            border-radius: 24px;
+
+            background: var(--surface);
+
+            box-shadow: var(--edge);
+
+            color: var(--text);
+
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-style: normal;
+            line-height: 1.4;
+        }
+
+        .article-body blockquote::before {
+            content: "\201C";
+
+            display: block;
+
+            margin-bottom: .5rem;
+
+            color: var(--gold);
+
+            font-size: 3.2rem;
+            line-height: .6;
+        }
+
+        .article-tag {
+            padding: 7px 14px;
+
+            border: 0;
+            border-radius: 999px;
+
+            background: rgba(255, 255, 255, .06);
+            color: var(--text-soft);
+        }
+
+
+        /* ---------- Share row ---------- */
+
+        .article-share {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+
+            margin: 3rem 0 0;
+        }
+
+        .article-share span {
+            margin-right: 6px;
+
+            color: var(--text-muted);
+
+            font-family: var(--font-mono);
+            font-size: .7rem;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+
+        .article-share a,
+        .article-share button {
+            padding: 11px 20px;
+
+            border: 0;
+            border-radius: 999px;
+
+            background: rgba(255, 255, 255, .07);
+            color: var(--text);
+
+            font: inherit;
+            font-size: .82rem;
+            font-weight: 650;
+
+            cursor: pointer;
+
+            transition:
+                background var(--transition),
+                transform var(--transition);
+        }
+
+        .article-share a:hover,
+        .article-share button:hover {
+            background: rgba(255, 255, 255, .13);
+
+            transform: translateY(-2px);
+        }
+
+        .article-share a.wa {
+            background: #25d366;
+            color: #05220f;
+        }
+
+        .article-share a.wa:hover {
+            background: #3be07b;
+        }
+
+
+        /* ---------- Call to action ---------- */
+
+        .article-footer {
+            padding: 2.4rem;
+
+            border: 0;
+            border-radius: var(--r-xl);
+
+            background: var(--surface);
+
+            box-shadow: var(--edge), var(--lift);
+        }
+
+        .article-footer h2 {
+            font-family: var(--font-display);
+            font-size: 1.9rem;
+            font-weight: 460;
+            letter-spacing: -.02em;
+        }
+
+        .article-footer a {
+            padding: .95rem 1.6rem;
+
+            border-radius: 999px;
+
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        .article-footer a:hover {
+            background: #ffffff;
+        }
+
+        .article-bottom-navigation {
+            border-top: 0;
+        }
+
+
+        /* ---------- Author ---------- */
+
+        .author-box {
+            align-items: center;
+            gap: 1.3rem;
+
+            padding: 1.6rem;
+
+            border-top: 0;
+            border-radius: var(--r-xl);
+
+            background: var(--surface);
+
+            box-shadow: var(--edge);
+        }
+
+        .author-avatar {
+            flex: 0 0 76px;
+
+            width: 76px;
+            height: 76px;
+
+            overflow: hidden;
+
+            background: var(--bg-soft);
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            transform: scale(1.1);
+        }
+
+        .author-links a {
+            color: var(--accent-bright);
+        }
+
+        .author-links a:hover {
+            color: var(--gold);
+        }
+
+
+        /* ---------- Reading progress ---------- */
+
+        .read-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+
+            width: 100%;
+            height: 3px;
+
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+
+            transform: scaleX(0);
+            transform-origin: 0 50%;
+        }
+
+        @media (max-width: 520px) {
+
+            .author-box {
+                align-items: flex-start;
+                gap: 1rem;
+
+                padding: 1.3rem;
+            }
+
+            .author-avatar {
+                flex-basis: 60px;
+
+                width: 60px;
+                height: 60px;
+            }
+
+            .article-footer {
+                padding: 1.7rem 1.4rem;
+            }
+        }
+
+    </style>
+
 </head>
 
 
 <body>
+
+    <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
 
 
     <!-- =========================================================
          HEADER
          ========================================================= -->
 
-    <header id="site-header">
-        <!-- Existing global header can remain here -->
+    <header class="site-header" id="site-header">
+
+        <div class="container">
+
+            <a href="index.html" class="logo">
+                TONTO <span>Creatives</span>
+            </a>
+
+            <nav class="main-nav">
+
+                <a href="index.html#work">Work</a>
+
+                <a href="index.html#services">What I Do</a>
+
+                <a href="teaching.html">Teaching</a>
+
+                <a href="index.html#articles" class="active">Articles</a>
+
+                <a href="index.html#about">About</a>
+
+                <a href="index.html#contact">Contact</a>
+
+            </nav>
+
+        </div>
+
     </header>
 
 
@@ -1181,6 +1575,28 @@
             <!-- =================================================
                  CTA
                  ================================================= -->
+
+            <section class="article-share" aria-label="Share this article">
+
+                <span>Share</span>
+
+                <a
+                    id="share-whatsapp"
+                    class="wa"
+                    href="https://wa.me/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    WhatsApp
+                </a>
+
+                <button
+                    id="share-copy"
+                    type="button">
+                    Copy link
+                </button>
+
+            </section>
+
 
             <section class="article-footer">
 
@@ -1668,6 +2084,25 @@
                                                     `<em>${value}</em>`;
                                             }
 
+                                            /* links added in Sanity */
+                                            const linkDef =
+                                                (block.markDefs || [])
+                                                    .find(
+                                                        def =>
+                                                            def._key === mark
+                                                    );
+
+                                            if (
+                                                linkDef &&
+                                                linkDef._type === "link" &&
+                                                /^(https?:|mailto:|\/|#)/.test(
+                                                    linkDef.href || ""
+                                                )
+                                            ) {
+                                                value =
+                                                    `<a href="${escapeHTML(linkDef.href)}" target="_blank" rel="noopener noreferrer">${value}</a>`;
+                                            }
+
                                         }
                                     );
 
@@ -1719,6 +2154,11 @@
                                 </blockquote>
                             `;
                         }
+                        if (block.listItem) {
+                            return `<li data-list="${block.listItem === "number" ? "number" : "bullet"}">${text}</li>`;
+                        }
+
+
 
 
                         return `
@@ -1954,7 +2394,15 @@
                     return "";
 
                 })
-                .join("");
+                .join("")
+                .replace(
+                    /(?:<li data-list="bullet">[\s\S]*?<\/li>)+/g,
+                    list => `<ul>${list}</ul>`
+                )
+                .replace(
+                    /(?:<li data-list="number">[\s\S]*?<\/li>)+/g,
+                    list => `<ol>${list}</ol>`
+                );
         }
 
 
@@ -2602,12 +3050,40 @@
                 author;
 
 
-            authorAvatar.textContent =
+            const authorInitial =
                 author
                     .trim()
                     .charAt(0)
                     .toUpperCase() ||
                 "T";
+
+            authorAvatar.textContent = "";
+
+            const avatarImage =
+                document.createElement("img");
+
+            avatarImage.src =
+                "images/profile.jpg";
+
+            avatarImage.alt =
+                author;
+
+            avatarImage.addEventListener(
+                "error",
+                () => {
+
+                    avatarImage.remove();
+
+                    authorAvatar.textContent =
+                        authorInitial;
+
+                },
+                { once: true }
+            );
+
+            authorAvatar.appendChild(
+                avatarImage
+            );
 
 
             /* ---------------------------------------------
@@ -2988,6 +3464,92 @@
            ========================================================= */
 
         loadArticle();
+
+    </script>
+
+    <script>
+
+        /* reading progress bar + share buttons */
+
+        (function () {
+
+            const bar =
+                document.getElementById("read-progress");
+
+            function updateProgress() {
+
+                const body =
+                    document.getElementById("article-body");
+
+                if (!bar || !body || !body.offsetHeight) {
+                    return;
+                }
+
+                const rect =
+                    body.getBoundingClientRect();
+
+                const total =
+                    rect.height - window.innerHeight * 0.4;
+
+                const done =
+                    Math.min(
+                        Math.max(-rect.top + window.innerHeight * 0.3, 0),
+                        total
+                    );
+
+                bar.style.transform =
+                    `scaleX(${total > 0 ? done / total : 0})`;
+
+            }
+
+            window.addEventListener("scroll", updateProgress, { passive: true });
+            window.addEventListener("resize", updateProgress);
+
+            const whatsapp =
+                document.getElementById("share-whatsapp");
+
+            if (whatsapp) {
+
+                whatsapp.addEventListener("click", () => {
+
+                    whatsapp.href =
+                        "https://wa.me/?text=" +
+                        encodeURIComponent(
+                            document.title + " " + location.href
+                        );
+
+                });
+
+            }
+
+            const copy =
+                document.getElementById("share-copy");
+
+            if (copy) {
+
+                copy.addEventListener("click", async () => {
+
+                    try {
+
+                        await navigator.clipboard.writeText(location.href);
+
+                        copy.textContent = "Copied ✓";
+
+                    } catch (error) {
+
+                        window.prompt("Copy this link:", location.href);
+
+                    }
+
+                    setTimeout(() => {
+                        copy.textContent = "Copy link";
+                    }, 2200);
+
+                });
+
+            }
+
+        })();
 
     </script>
 
