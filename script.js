@@ -466,6 +466,8 @@ async function loadProjectsFromSanity() {
 
         renderFeaturedProject();
 
+        renderHeroMosaic();
+
 
         renderPortfolio();
 
@@ -1408,6 +1410,53 @@ function renderPortfolio(filter = "all") {
 /* =========================================================
    FEATURED PROJECT
 ========================================================= */
+
+/* =========================================================
+   HERO MOSAIC
+   A slow drifting wall of your own posters behind the hero.
+   Used automatically unless a Hero Banner is set in Sanity.
+========================================================= */
+
+function renderHeroMosaic() {
+
+    const mosaic =
+        document.getElementById("hero-mosaic");
+
+    if (!mosaic) {
+        return;
+    }
+
+    const posters =
+        portfolioData
+            .filter(project => project.image)
+            .slice(0, 6);
+
+    if (posters.length < 2) {
+        return;
+    }
+
+    /* the list is repeated so the loop has no visible seam */
+
+    mosaic.innerHTML =
+        [...posters, ...posters]
+            .map(project => `
+                <img
+                    src="${escapeHTML(sanityImage(project.image, 560))}"
+                    alt=""
+                    decoding="async"
+                    loading="lazy">
+            `)
+            .join("");
+
+    const banner =
+        document.getElementById("hero-banner");
+
+    if (banner) {
+        banner.classList.add("has-mosaic");
+    }
+
+}
+
 
 function renderFeaturedProject() {
 

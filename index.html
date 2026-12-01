@@ -139,6 +139,16 @@
 
         <section class="hero">
 
+            <!-- Cinematic backdrop: your own posters drift slowly,
+                 or the banner you upload in Sanity Site Settings -->
+            <div class="hero-banner" id="hero-banner" aria-hidden="true">
+                <div class="mosaic-tilt">
+                    <div class="hero-mosaic" id="hero-mosaic"></div>
+                </div>
+                <img id="hero-banner-img" alt="" decoding="async">
+                <span class="flare"></span>
+            </div>
+
             <div class="hero-content">
 
                 <p class="eyebrow">
@@ -199,29 +209,30 @@
                     <div class="portrait-ring">
                         <div class="portrait-photo">
                             <img
+                                id="hero-portrait-img"
                                 src="images/profile.jpg"
                                 alt="Antony Mutahi">
                         </div>
                     </div>
 
-                    <span class="hero-chip chip-design">
+                    <a class="hero-chip chip-design" href="#work">
                         <i></i> Graphic Design
-                    </span>
+                    </a>
 
-                    <span class="hero-chip chip-ict">
+                    <a class="hero-chip chip-ict" href="#services">
                         <i></i> ICT &amp; Systems
-                    </span>
+                    </a>
 
-                    <span class="hero-chip chip-teach">
+                    <a class="hero-chip chip-teach" href="#teaching">
                         <i></i> Teaching
-                    </span>
+                    </a>
 
                 </div>
 
-                <div class="hero-status">
+                <a class="hero-status" href="#contact">
                     <span class="status-dot" aria-hidden="true"></span>
-                    <span>Open for projects &amp; training</span>
-                </div>
+                    <span id="hero-status-text">Open for projects &amp; training</span>
+                </a>
 
                 <p class="hero-name">
                     Antony Mutahi
@@ -941,6 +952,8 @@
     ========================== -->
 
     <script src="script.js"></script>
+
+    <script src="site-settings.js" defer></script>
 
 </body>
 
