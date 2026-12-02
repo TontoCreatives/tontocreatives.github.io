@@ -3,19 +3,25 @@
    GLOBAL DESIGN SYSTEM
    Design · Technology · Education
 
-   Visual direction:
-   Fraunces (a warm, opinionated serif) carries headlines;
-   Inter carries body copy and UI; Space Mono marks anything
-   that reads like a system label. Centered, generous
-   mobile layout; quiet dark surface; one restrained accent.
-
-   Fonts are self-imported here so this file works as a
-   drop-in replacement with no <head> changes required.
+   Visual direction
+   ----------------
+   Type:    Bricolage Grotesque carries headlines and body (a
+            characterful grotesque with ink traps); Instrument
+            Serif italic is the editorial accent; Great Vibes is
+            the signature script; JetBrains Mono marks anything
+            that reads like a system label.
+   Colour:  taken from the posters themselves: night ink, studio
+            teal (Youth Sunday), marigold gold (She Feels, She
+            Leads) and a touch of bloom pink. A warm "bone paper"
+            light theme mirrors it.
+   Themes:  dark by default; light via the header switch or the
+            visitor's system setting. Every colour below is a
+            variable, so nothing is hard-coded elsewhere.
 ========================================================= */
-
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,380;9..144,500;9..144,600&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Great+Vibes&display=swap");
-
-
+/* safe request first, then the same family with its optical-size axis;
+   if the second one is ever refused, the first still works */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Great+Vibes&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&display=swap");
 /* =========================================================
    01. RESET
 ========================================================= */
@@ -64,7 +70,7 @@ button {
 
 ::selection {
     background: var(--accent);
-    color: #ffffff;
+    color: var(--text);
 }
 
 ::-webkit-scrollbar {
@@ -89,32 +95,52 @@ button {
    02. DESIGN TOKENS
 ========================================================= */
 
+/* ---------- Dark theme (default): night ink ---------- */
 :root {
 
-    --bg: #0a0b0e;
-    --bg-soft: #101217;
-    --card: #121419;
-    --card-hover: #171a21;
+    color-scheme: dark;
 
-    --text: #f2f1ed;
-    --text-soft: #c4c6cc;
-    --text-muted: #858993;
+    --bg: #090d10;
+    --bg-soft: #0e1418;
+    --card: #121a1f;
+    --card-hover: #18222a;
 
-    --accent: #5b8cff;
-    --accent-bright: #78a2ff;
-    --accent-soft: rgba(91, 140, 255, 0.10);
-    --accent-line: rgba(91, 140, 255, 0.32);
+    --text: #f4efe4;
+    --text-soft: #cbcdc6;
+    --text-muted: #8d9893;
 
-    --gold: #d7a36a;
-    --gold-soft: rgba(215, 163, 106, 0.12);
-    --gold-line: rgba(215, 163, 106, 0.35);
+    --accent: #2fb3c8;
+    --accent-bright: #62d4e5;
+    --accent-soft: rgb(var(--accent-rgb) / 0.12);
+    --accent-line: rgb(var(--accent-rgb) / 0.38);
 
-    --border: rgba(255, 255, 255, 0.10);
-    --border-soft: rgba(255, 255, 255, 0.065);
+    --gold: #ecb45a;
+    --gold-soft: rgb(var(--gold-rgb) / 0.13);
+    --gold-line: rgb(var(--gold-rgb) / 0.38);
 
-    --font-display: "Fraunces", serif;
-    --font-body: "Inter", sans-serif;
-    --font-mono: "Space Mono", monospace;
+    --bloom: #f27ca0;
+    --sage: #4cc9a0;
+
+    --on-accent: #05161a;
+
+    --border: rgb(var(--fg-rgb) / 0.10);
+    --border-soft: rgb(var(--fg-rgb) / 0.065);
+
+    /* raw channels, so every translucent colour follows the theme */
+    --fg-rgb: 255 255 255;
+    --bg-rgb: 9 13 16;
+    --glass-rgb: 14 20 24;
+    --shadow-rgb: 0 0 0;
+    --accent-rgb: 47 179 200;
+    --accent-bright-rgb: 98 212 229;
+    --gold-rgb: 236 180 90;
+
+    --mosaic-filter: saturate(1.1) brightness(.62) blur(1.5px);
+
+    --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-serif: "Instrument Serif", Georgia, serif;
+    --font-body: "Bricolage Grotesque", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
     --max-width: 1180px;
     --page-width: min(var(--max-width), 90%);
@@ -123,6 +149,45 @@ button {
     --radius-small: 8px;
 
     --transition: 0.3s ease;
+}
+
+/* ---------- Light theme: bone paper ---------- */
+:root[data-theme="light"] {
+
+    color-scheme: light;
+
+    --bg: #f4efe4;
+    --bg-soft: #ece5d6;
+    --card: #fffcf5;
+    --card-hover: #ffffff;
+
+    --text: #12171a;
+    --text-soft: #384247;
+    --text-muted: #5f6a6e;
+
+    --accent: #0b7488;
+    --accent-bright: #08616f;
+
+    --gold: #9a5c06;
+
+    --bloom: #c2476f;
+    --sage: #1f8f6b;
+
+    --on-accent: #ffffff;
+
+    --fg-rgb: 18 23 26;
+    --bg-rgb: 244 239 228;
+    --glass-rgb: 255 252 245;
+    --shadow-rgb: 74 52 18;
+    --accent-rgb: 11 116 136;
+    --accent-bright-rgb: 8 97 111;
+    --gold-rgb: 154 92 6;
+
+    --surface: linear-gradient(180deg, #ffffff, #fbf6ea);
+    --edge: inset 0 1px 0 #ffffff;
+    --lift: 0 24px 44px -28px rgb(var(--shadow-rgb) / .45);
+
+    --mosaic-filter: saturate(1.05) brightness(1.05) blur(1.5px);
 }
 
 
@@ -293,7 +358,7 @@ p {
     background-image:
         radial-gradient(
             circle at 32px 32px,
-            rgba(255, 255, 255, 0.08) 1.4px,
+            rgb(var(--fg-rgb) / 0.08) 1.4px,
             transparent 1.4px
         );
 
@@ -464,8 +529,8 @@ p {
     border: 1px solid var(--border);
 
     box-shadow:
-        0 35px 90px rgba(0, 0, 0, .4),
-        0 0 0 1px rgba(255, 255, 255, .02) inset;
+        0 35px 90px rgb(var(--shadow-rgb) / .4),
+        0 0 0 1px rgb(var(--fg-rgb) / .02) inset;
 }
 
 
@@ -509,7 +574,7 @@ p {
 
 .btn-primary:hover {
     background: var(--accent);
-    color: #ffffff;
+    color: var(--on-accent);
 }
 
 .btn-secondary {
@@ -981,7 +1046,7 @@ p {
 
     padding: 4px 10px;
 
-    background: rgba(10, 11, 14, .7);
+    background: rgb(var(--bg-rgb) / .7);
 
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
@@ -1121,7 +1186,7 @@ p {
 .teaching-card:hover {
     background: var(--card);
 
-    border-color: rgba(255, 255, 255, .15);
+    border-color: rgb(var(--fg-rgb) / .15);
 
     border-left-color: var(--gold);
 }
@@ -1610,14 +1675,14 @@ p {
 
     background: #25d366;
 
-    color: #ffffff;
+    color: var(--text);
 
     border-radius: 999px;
 
     font-size: .7rem;
     font-weight: 750;
 
-    box-shadow: 0 10px 35px rgba(0, 0, 0, .3);
+    box-shadow: 0 10px 35px rgb(var(--shadow-rgb) / .3);
 
     transition: transform var(--transition);
 }
@@ -1645,7 +1710,7 @@ p {
 
     padding: 25px;
 
-    background: rgba(5, 7, 10, .96);
+    background: rgb(var(--bg-rgb) / .96);
 }
 
 .lightbox.active {
@@ -2573,9 +2638,9 @@ footer:has(> .footer-container) {
 
     border-radius: 50%;
     background: #25d366;
-    color: #ffffff;
+    color: var(--text);
 
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / 0.4);
 
     transition: transform var(--transition);
 }
@@ -2642,11 +2707,11 @@ nav:has(> .nav-logo) {
     border: 1px solid var(--border);
     border-radius: 999px;
 
-    background: rgba(16, 18, 23, 0.62);
+    background: rgb(var(--glass-rgb) / 0.62);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
 
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 8px 30px rgb(var(--shadow-rgb) / 0.35);
 }
 
 /* About page wraps its nav in <header class="navbar">:
@@ -2687,12 +2752,12 @@ nav:has(> .nav-logo) {
 
 .main-nav a:hover,
 .nav-links a:not(.nav-cta):hover {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgb(var(--fg-rgb) / 0.06);
 }
 
 .main-nav a.active {
     color: var(--text);
-    background: rgba(255, 255, 255, 0.08);
+    background: rgb(var(--fg-rgb) / 0.08);
 }
 
 .main-nav,
@@ -2710,11 +2775,11 @@ nav:has(> .nav-logo) {
     border-radius: 999px;
 
     background: var(--accent);
-    color: #ffffff;
+    color: var(--on-accent);
 
     font-weight: 650;
 
-    box-shadow: 0 6px 18px rgba(91, 140, 255, 0.35);
+    box-shadow: 0 6px 18px rgb(var(--accent-rgb) / 0.35);
 
     transition:
         transform var(--transition),
@@ -2723,9 +2788,11 @@ nav:has(> .nav-logo) {
 }
 
 .nav-links a.nav-cta:hover {
+    color: var(--on-accent);
+
     background: var(--accent-bright);
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(91, 140, 255, 0.45);
+    box-shadow: 0 10px 24px rgb(var(--accent-rgb) / 0.45);
 }
 
 
@@ -2748,7 +2815,7 @@ nav:has(> .nav-logo) {
 .blog-card:hover {
     transform: translateY(-4px);
     border-color: var(--accent-line);
-    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 14px 34px rgb(var(--shadow-rgb) / 0.35);
 }
 
 .hero-quote,
@@ -2761,7 +2828,7 @@ nav:has(> .nav-logo) {
 
 .article-banner-img {
     border-radius: 18px;
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 18px 50px rgb(var(--shadow-rgb) / 0.4);
 }
 
 .article-header h1,
@@ -2889,8 +2956,8 @@ button:focus-visible {
     border-radius: 50%;
 
     background:
-        radial-gradient(circle at 30% 30%, rgba(91, 140, 255, .28), transparent 60%),
-        radial-gradient(circle at 75% 78%, rgba(215, 163, 106, .22), transparent 58%);
+        radial-gradient(circle at 30% 30%, rgb(var(--accent-rgb) / .28), transparent 60%),
+        radial-gradient(circle at 75% 78%, rgb(var(--gold-rgb) / .22), transparent 58%);
 
     filter: blur(28px);
 }
@@ -2900,7 +2967,7 @@ button:focus-visible {
     position: absolute;
     inset: -26px;
 
-    border: 1px dashed rgba(255, 255, 255, .16);
+    border: 1px dashed rgb(var(--fg-rgb) / .16);
     border-radius: 50%;
 
     animation: heroSpin 46s linear infinite;
@@ -2946,9 +3013,9 @@ button:focus-visible {
         from 0deg,
         var(--accent),
         var(--gold),
-        rgba(255, 255, 255, .04) 38%,
+        rgb(var(--fg-rgb) / .04) 38%,
         var(--accent-bright) 62%,
-        rgba(255, 255, 255, .04) 82%,
+        rgb(var(--fg-rgb) / .04) 82%,
         var(--accent)
     );
 
@@ -3009,11 +3076,11 @@ button:focus-visible {
     border: 1px solid var(--border);
     border-radius: 999px;
 
-    background: rgba(16, 18, 23, .72);
+    background: rgb(var(--glass-rgb) / .72);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
 
-    box-shadow: 0 10px 28px rgba(0, 0, 0, .4);
+    box-shadow: 0 10px 28px rgb(var(--shadow-rgb) / .4);
 
     color: var(--text);
 
@@ -3082,7 +3149,7 @@ button:focus-visible {
     border: 1px solid var(--border);
     border-radius: 999px;
 
-    background: rgba(255, 255, 255, .03);
+    background: rgb(var(--fg-rgb) / .03);
 
     color: var(--text-soft);
 
@@ -3153,7 +3220,7 @@ button:focus-visible {
 }
 
 .hero-actions .btn-secondary {
-    background: rgba(255, 255, 255, .03);
+    background: rgb(var(--fg-rgb) / .03);
 
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
@@ -3252,13 +3319,13 @@ button:focus-visible {
     --surface:
         linear-gradient(
             180deg,
-            rgba(255, 255, 255, .052),
-            rgba(255, 255, 255, .014)
+            rgb(var(--fg-rgb) / .052),
+            rgb(var(--fg-rgb) / .014)
         ),
-        #121419;
+        var(--card);
 
-    --edge: inset 0 1px 0 rgba(255, 255, 255, .07);
-    --lift: 0 26px 50px -30px rgba(0, 0, 0, .9);
+    --edge: inset 0 1px 0 rgb(var(--fg-rgb) / .07);
+    --lift: 0 26px 50px -30px rgb(var(--shadow-rgb) / .9);
 }
 
 
@@ -3301,13 +3368,13 @@ button:focus-visible {
 .btn-secondary {
     border-color: transparent;
 
-    background: rgba(255, 255, 255, .06);
+    background: rgb(var(--fg-rgb) / .06);
 }
 
 .btn-secondary:hover {
     border-color: transparent;
 
-    background: rgba(255, 255, 255, .11);
+    background: rgb(var(--fg-rgb) / .11);
 }
 
 .filter-btn {
@@ -3317,11 +3384,11 @@ button:focus-visible {
     border: 0;
     border-radius: 999px;
 
-    background: rgba(255, 255, 255, .05);
+    background: rgb(var(--fg-rgb) / .05);
 }
 
 .filter-btn:hover {
-    background: rgba(255, 255, 255, .1);
+    background: rgb(var(--fg-rgb) / .1);
 
     color: var(--text);
 }
@@ -3363,9 +3430,9 @@ button:focus-visible {
         box-shadow var(--transition);
 }
 
-.service-card:nth-child(2) { --tint: #d7a36a; }
-.service-card:nth-child(3) { --tint: #34d399; }
-.service-card:nth-child(4) { --tint: #a78bfa; }
+.service-card:nth-child(2) { --tint: var(--gold); }
+.service-card:nth-child(3) { --tint: var(--sage); }
+.service-card:nth-child(4) { --tint: var(--bloom); }
 
 .service-card::before {
     content: "";
@@ -3458,7 +3525,7 @@ button:focus-visible {
 
     box-shadow:
         var(--edge),
-        0 34px 64px -28px rgba(91, 140, 255, .38);
+        0 34px 64px -28px rgb(var(--accent-rgb) / .38);
 }
 
 .portfolio-image {
@@ -3493,8 +3560,8 @@ button:focus-visible {
     background:
         linear-gradient(
             135deg,
-            rgba(91, 140, 255, .2),
-            rgba(215, 163, 106, .16)
+            rgb(var(--accent-rgb) / .2),
+            rgb(var(--gold-rgb) / .16)
         );
 }
 
@@ -3531,9 +3598,9 @@ button:focus-visible {
     background-image:
         linear-gradient(
             100deg,
-            rgba(255, 255, 255, .03) 30%,
-            rgba(255, 255, 255, .1) 50%,
-            rgba(255, 255, 255, .03) 70%
+            rgb(var(--fg-rgb) / .03) 30%,
+            rgb(var(--fg-rgb) / .1) 50%,
+            rgb(var(--fg-rgb) / .03) 70%
         );
 
     animation: shimmer 1.6s linear infinite;
@@ -3574,7 +3641,7 @@ button:focus-visible {
 
     box-shadow:
         var(--edge),
-        0 34px 60px -28px rgba(215, 163, 106, .35);
+        0 34px 60px -28px rgb(var(--gold-rgb) / .35);
 }
 
 .teaching-card-image {
@@ -3603,7 +3670,7 @@ button:focus-visible {
 
     box-shadow:
         var(--edge),
-        0 34px 60px -28px rgba(91, 140, 255, .35);
+        0 34px 60px -28px rgb(var(--accent-rgb) / .35);
 }
 
 
@@ -3624,7 +3691,7 @@ button:focus-visible {
 
     border-radius: 50%;
 
-    box-shadow: 0 0 90px rgba(91, 140, 255, .18);
+    box-shadow: 0 0 90px rgb(var(--accent-rgb) / .18);
 }
 
 .about-preview-image .portrait-ring::before {
@@ -3639,9 +3706,9 @@ button:focus-visible {
         from 0deg,
         var(--accent),
         var(--gold),
-        rgba(255, 255, 255, .04) 38%,
+        rgb(var(--fg-rgb) / .04) 38%,
         var(--accent-bright) 62%,
-        rgba(255, 255, 255, .04) 82%,
+        rgb(var(--fg-rgb) / .04) 82%,
         var(--accent)
     );
 
@@ -3687,7 +3754,7 @@ button:focus-visible {
     border: 0;
     border-radius: var(--r-md);
 
-    background: rgba(255, 255, 255, .05);
+    background: rgb(var(--fg-rgb) / .05);
 
     transition:
         box-shadow var(--transition),
@@ -3697,9 +3764,9 @@ button:focus-visible {
 .contact-form input:focus,
 .contact-form textarea:focus,
 .contact-form select:focus {
-    background: rgba(255, 255, 255, .08);
+    background: rgb(var(--fg-rgb) / .08);
 
-    box-shadow: 0 0 0 3px rgba(91, 140, 255, .35);
+    box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / .35);
 }
 
 
@@ -3782,7 +3849,7 @@ body .about-avatar .portrait-ring::before {
         from 0deg,
         var(--accent),
         var(--gold),
-        rgba(255, 255, 255, .04) 40%,
+        rgb(var(--fg-rgb) / .04) 40%,
         var(--accent-bright) 65%,
         var(--accent)
     );
@@ -3981,7 +4048,7 @@ body .about-avatar .portrait-photo img {
 
     background: var(--bg-soft);
 
-    box-shadow: 0 34px 60px -34px rgba(0, 0, 0, .95);
+    box-shadow: 0 34px 60px -34px rgb(var(--shadow-rgb) / .95);
 
     transition: transform .55s cubic-bezier(.2, .7, .2, 1);
 }
@@ -4212,7 +4279,7 @@ body .about-avatar .portrait-photo img {
 
     border-radius: 38px;
 
-    background: #0e1014;
+    background: var(--bg-soft);
 }
 
 /* blurred poster colour wash */
@@ -4247,9 +4314,9 @@ body .about-avatar .portrait-photo img {
     background:
         linear-gradient(
             100deg,
-            rgba(10, 11, 14, .25) 0%,
-            rgba(10, 11, 14, .78) 52%,
-            rgba(10, 11, 14, .92) 100%
+            rgb(var(--bg-rgb) / .25) 0%,
+            rgb(var(--bg-rgb) / .78) 52%,
+            rgb(var(--bg-rgb) / .92) 100%
         );
 }
 
@@ -4264,9 +4331,9 @@ body .about-avatar .portrait-photo img {
 
     border-radius: 24px;
 
-    background: #111;
+    background: var(--bg-soft);
 
-    box-shadow: 0 50px 80px -30px rgba(0, 0, 0, .9);
+    box-shadow: 0 50px 80px -30px rgb(var(--shadow-rgb) / .9);
 
     transform: rotate(-2.2deg);
 
@@ -4341,7 +4408,7 @@ body .about-avatar .portrait-photo img {
 }
 
 #featured-project-link:hover {
-    background: #ffffff;
+    background: var(--text);
 
     transform: translateY(-2px);
 }
@@ -4397,7 +4464,7 @@ body .about-avatar .portrait-photo img {
 
     background: #000;
 
-    box-shadow: 0 40px 70px -35px rgba(0, 0, 0, .95);
+    box-shadow: 0 40px 70px -35px rgb(var(--shadow-rgb) / .95);
 }
 
 .video-frame iframe {
@@ -4465,9 +4532,9 @@ a.hero-chip {
 
 a.hero-chip:hover,
 a.hero-chip:focus-visible {
-    background: rgba(34, 38, 48, .92);
+    background: rgb(var(--glass-rgb) / .92);
 
-    box-shadow: 0 16px 34px rgba(0, 0, 0, .5);
+    box-shadow: 0 16px 34px rgb(var(--shadow-rgb) / .5);
 
     translate: 0 -4px;
 
@@ -4520,7 +4587,7 @@ a.hero-status {
 
 a.hero-status:hover,
 a.hero-status:focus-visible {
-    background: rgba(255, 255, 255, .08);
+    background: rgb(var(--fg-rgb) / .08);
 
     transform: translateY(-2px);
 }
@@ -4579,7 +4646,7 @@ a.hero-status:focus-visible {
 
     width: max-content;
 
-    filter: saturate(1.1) brightness(.62) blur(1.5px);
+    filter: var(--mosaic-filter);
 
     animation: heroDrift 90s linear infinite;
 }
@@ -4651,23 +4718,23 @@ a.hero-status:focus-visible {
         radial-gradient(
             ellipse at 70% 45%,
             transparent 30%,
-            rgba(5, 6, 9, .55) 100%
+            rgb(var(--bg-rgb) / .55) 100%
         ),
         linear-gradient(
             90deg,
-            rgba(8, 9, 12, .94) 0%,
-            rgba(8, 9, 12, .74) 42%,
-            rgba(8, 9, 12, .38) 100%
+            rgb(var(--bg-rgb) / .94) 0%,
+            rgb(var(--bg-rgb) / .74) 42%,
+            rgb(var(--bg-rgb) / .38) 100%
         ),
         linear-gradient(
             0deg,
             var(--bg) 0%,
-            rgba(10, 11, 14, 0) 38%
+            rgb(var(--bg-rgb) / 0) 38%
         ),
         linear-gradient(
             180deg,
-            rgba(10, 11, 14, .8) 0%,
-            rgba(10, 11, 14, 0) 22%
+            rgb(var(--bg-rgb) / .8) 0%,
+            rgb(var(--bg-rgb) / 0) 22%
         );
 }
 
@@ -4716,8 +4783,8 @@ a.hero-status:focus-visible {
         linear-gradient(
             90deg,
             transparent 0%,
-            rgba(120, 160, 255, .55) 40%,
-            rgba(255, 214, 170, .5) 60%,
+            rgb(var(--accent-bright-rgb) / .55) 40%,
+            rgb(var(--gold-rgb) / .5) 60%,
             transparent 100%
         );
 
@@ -4747,8 +4814,8 @@ a.hero-status:focus-visible {
         background:
             linear-gradient(
                 180deg,
-                rgba(8, 9, 12, .55) 0%,
-                rgba(8, 9, 12, .86) 55%,
+                rgb(var(--bg-rgb) / .55) 0%,
+                rgb(var(--bg-rgb) / .86) 55%,
                 var(--bg) 100%
             );
     }
@@ -4768,5 +4835,167 @@ a.hero-status:focus-visible {
     .hero-banner.has-image > img,
     .hero-banner::after {
         animation: none;
+    }
+}
+
+
+/* =========================================================
+   107. TYPE VOICE + THEME SWITCH
+========================================================= */
+
+html {
+    /* never fake a bold: Instrument Serif has one real weight */
+    font-synthesis-weight: none;
+}
+
+h1, h2, h3 {
+    font-weight: 650;
+
+    letter-spacing: -.032em;
+
+    text-wrap: balance;
+}
+
+h4 {
+    font-weight: 600;
+
+    letter-spacing: -.01em;
+}
+
+p, li {
+    text-wrap: pretty;
+}
+
+/* the editorial accent: one italic serif word per headline */
+h1 em,
+h2 em,
+h3 em,
+.type-accent {
+    color: var(--gold);
+
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -.01em;
+
+    font-size: 1.12em;
+}
+
+.h1-script {
+    font-size: 1.05em;
+}
+
+#work .section-heading h2 {
+    font-size: clamp(2.6rem, 6.6vw, 5.6rem);
+
+    font-weight: 600;
+}
+
+.eyebrow,
+.section-label {
+    font-weight: 500;
+}
+
+::selection {
+    background: rgb(var(--accent-rgb) / .35);
+
+    color: var(--text);
+}
+
+
+/* ---------- Theme switch ---------- */
+
+.theme-toggle {
+    flex: none;
+
+    width: 38px;
+    height: 38px;
+
+    margin-left: 6px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: rgb(var(--fg-rgb) / .07);
+
+    color: var(--text);
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        transform var(--transition);
+}
+
+.theme-toggle:hover {
+    background: rgb(var(--fg-rgb) / .13);
+
+    transform: rotate(18deg);
+}
+
+.theme-toggle svg {
+    width: 18px;
+    height: 18px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* show the icon for the theme you would switch TO */
+.theme-toggle .icon-sun  { display: block; }
+.theme-toggle .icon-moon { display: none; }
+
+:root[data-theme="light"] .theme-toggle .icon-sun  { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: block; }
+
+/* smooth change when the theme flips */
+html.theme-changing,
+html.theme-changing *,
+html.theme-changing *::before,
+html.theme-changing *::after {
+    transition:
+        background-color .35s ease,
+        color .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease !important;
+}
+
+
+/* ---------- Light theme refinements ---------- */
+
+:root[data-theme="light"] .hero-banner.has-mosaic {
+    opacity: .7;
+}
+
+:root[data-theme="light"] .hero-banner::after {
+    opacity: .05;
+}
+
+:root[data-theme="light"] .hero-banner .flare {
+    opacity: .25;
+}
+
+:root[data-theme="light"] .whatsapp-float {
+    box-shadow: 0 8px 20px rgb(var(--shadow-rgb) / .3);
+}
+
+:root[data-theme="light"] .btn-primary {
+    color: var(--bg);
+}
+
+@media (max-width: 700px) {
+
+    .theme-toggle {
+        width: 34px;
+        height: 34px;
+
+        margin-left: 2px;
     }
 }

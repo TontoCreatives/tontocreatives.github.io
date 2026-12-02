@@ -73,14 +73,14 @@ const IMAGE_PLACEHOLDER =
         `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
             <defs>
                 <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#16203a"/>
-                    <stop offset="1" stop-color="#2a1f17"/>
+                    <stop offset="0" stop-color="#0e2a33"/>
+                    <stop offset="1" stop-color="#2b2012"/>
                 </linearGradient>
             </defs>
             <rect width="800" height="1000" fill="url(#g)"/>
             <text x="400" y="510" text-anchor="middle"
                   font-family="Georgia, serif" font-size="54"
-                  fill="#d7a36a" opacity=".85">Tonto Creatives</text>
+                  fill="#ecb45a" opacity=".85">Tonto Creatives</text>
         </svg>`
     );
 
